@@ -1,0 +1,216 @@
+[
+  {
+    "id": "QPP_full",
+    "unit": "QPP, Guo CCR S6",
+    "lesion": "MOp",
+    "action": "inhibit",
+    "population": "broad",
+    "menu": "original"
+  },
+  {
+    "id": "QPP_homologues",
+    "unit": "QPP, Guo CCR S6",
+    "lesion": "MOp",
+    "action": "inhibit",
+    "population": "broad",
+    "menu": [
+      [
+        "local_ipsi",
+        "MOp",
+        "ipsi"
+      ],
+      [
+        "local_contra",
+        "MOp",
+        "contra"
+      ]
+    ]
+  },
+  {
+    "id": "Huang_IUE",
+    "unit": "IUE-HGG infiltration",
+    "lesion": "Isocortex",
+    "action": "activate",
+    "population": "broad",
+    "menu": [
+      [
+        "local_ipsi",
+        "Isocortex",
+        "ipsi"
+      ],
+      [
+        "local_contra",
+        "Isocortex",
+        "contra"
+      ]
+    ]
+  },
+  {
+    "id": "Huang_RCAS",
+    "unit": "RCAS LGG survival, transferred cortical pair",
+    "lesion": "Isocortex",
+    "action": "activate",
+    "population": "broad",
+    "menu": [
+      [
+        "local_ipsi",
+        "Isocortex",
+        "ipsi"
+      ],
+      [
+        "local_contra",
+        "Isocortex",
+        "contra"
+      ]
+    ]
+  },
+  {
+    "id": "Huang_RCAS_full",
+    "unit": "RCAS LGG survival, complete frozen menu",
+    "lesion": "Isocortex",
+    "action": "activate",
+    "population": "broad",
+    "menu": "original"
+  },
+  {
+    "id": "PV_GL261",
+    "unit": "GL261 primary motor PV",
+    "lesion": "MOp",
+    "action": "inhibit",
+    "population": "PV uncertain sign",
+    "menu": "original"
+  },
+  {
+    "id": "Yang_DBB",
+    "unit": "prefrontal cingulate proxy, known programmes",
+    "lesion": "ACA",
+    "action": "inhibit",
+    "population": "cholinergic ablation or KD",
+    "menu": [
+      [
+        "NDB",
+        "NDB",
+        "both"
+      ],
+      [
+        "MS",
+        "MS",
+        "both"
+      ]
+    ]
+  },
+  {
+    "id": "raphe_pontine",
+    "unit": "MADR ventral pontine, site labels not secure across published Fig 1O caption and legend",
+    "lesion": "PG",
+    "action": "activate",
+    "population": "serotonergic conditional on forced activation",
+    "menu": [
+      [
+        "DR",
+        "DR",
+        "both"
+      ],
+      [
+        "MR",
+        "CS",
+        "both"
+      ]
+    ]
+  },
+  {
+    "id": "PPN_LDT_pontine",
+    "unit": "SU-DIPG-XVII pons",
+    "lesion": "PG",
+    "action": "activate",
+    "population": "cholinergic",
+    "menu": [
+      [
+        "PPN",
+        "PPN",
+        "both"
+      ],
+      [
+        "LDT",
+        "LDT",
+        "both"
+      ]
+    ]
+  },
+  {
+    "id": "PPN_LDT_thalamic",
+    "unit": "SU-DIPG-XVII thalamus",
+    "lesion": "TH",
+    "action": "activate",
+    "population": "cholinergic",
+    "menu": [
+      [
+        "PPN",
+        "PPN",
+        "both"
+      ],
+      [
+        "LDT",
+        "LDT",
+        "both"
+      ]
+    ]
+  },
+  {
+    "id": "EPN_subtype",
+    "unit": "supratentorial ZFTA-RELA ependymoma",
+    "lesion": "Isocortex",
+    "action": "activate",
+    "population": "different cellular programmes; descriptive only",
+    "menu": [
+      [
+        "regional_cortex",
+        "Isocortex",
+        "ipsi"
+      ],
+      [
+        "raphe",
+        "DR",
+        "both"
+      ]
+    ]
+  },
+  {
+    "id": "Tetz_cortex",
+    "unit": "cortical GBM grafts, relative whole-hemisphere inputs",
+    "lesion": "Isocortex",
+    "action": "inhibit",
+    "population": "tracing only",
+    "menu": [
+      [
+        "ipsi_brain",
+        "grey",
+        "ipsi"
+      ],
+      [
+        "contra_brain",
+        "grey",
+        "contra"
+      ]
+    ]
+  },
+  {
+    "id": "Tetz_striatum",
+    "unit": "striatal GBM grafts, relative whole-hemisphere inputs",
+    "lesion": "CP",
+    "action": "inhibit",
+    "population": "tracing only",
+    "menu": [
+      [
+        "ipsi_brain",
+        "grey",
+        "ipsi"
+      ],
+      [
+        "contra_brain",
+        "grey",
+        "contra"
+      ]
+    ]
+  }
+]

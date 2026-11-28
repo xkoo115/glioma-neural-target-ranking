@@ -1,0 +1,757 @@
+[
+  {
+    "id": "sun",
+    "name": "Glioblastoma organoid circuit tracing · Sun et al.",
+    "papers": [
+      "10.1038/s41586-025-08634-7"
+    ],
+    "dataset": "https://www.nature.com/articles/s41586-025-08634-7",
+    "used_for": "Fig. 1–3; native Fig. 2g/i and ED5h counts. ED1 also uses the original Fig. 2e colour scale.",
+    "processing": [
+      "analysis/native_rank.py",
+      "analysis/freeze.py",
+      "analysis/ordinal.py",
+      "analysis/source_heatmap.py"
+    ],
+    "downloads": [
+      {
+        "filename": "Sun-MOESM12.xlsx",
+        "urls": [
+          "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-025-08634-7/MediaObjects/41586_2025_8634_MOESM12_ESM.xlsx"
+        ],
+        "sha256": "c4cf01f0d38a91c26c4211f7d735e337d2e73217672efb446761604082939046",
+        "groups": [
+          "core"
+        ]
+      },
+      {
+        "filename": "Sun-MOESM19.xlsx",
+        "urls": [
+          "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-025-08634-7/MediaObjects/41586_2025_8634_MOESM19_ESM.xlsx"
+        ],
+        "sha256": "9f72ffcdb3abcbfb6ce6a63c65f44c2991951c4d090371a10dd02eafe4f74e8a",
+        "groups": [
+          "core"
+        ]
+      },
+      {
+        "filename": "sun-fig2.png",
+        "urls": [
+          "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-025-08634-7/MediaObjects/41586_2025_8634_Fig2_HTML.png"
+        ],
+        "sha256": "b631a106b548d5ea03c091cc7ee46fd0fdb25d2a11e2028d530695e2d66bbbd6",
+        "groups": [
+          "supplement"
+        ]
+      }
+    ],
+    "additional_addresses": [
+      "https://www.nature.com/articles/s41586-025-08634-7/figures/2"
+    ]
+  },
+  {
+    "id": "hsieh",
+    "name": "Glial afferents at three graft sites · Hsieh et al.",
+    "papers": [
+      "10.1073/pnas.2417420121"
+    ],
+    "dataset": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11648874.1/pnas.2417420121.sapp.pdf",
+    "used_for": "Figs. 2–3; printed SI Table S1, pages 5–7.",
+    "processing": [
+      "analysis/native_rank.py",
+      "analysis/diagnose.py",
+      "analysis/evaluate.py",
+      "analysis/ordinal.py"
+    ],
+    "downloads": [
+      {
+        "filename": "hsieh-si.pdf",
+        "urls": [
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC11648874.1/pnas.2417420121.sapp.pdf"
+        ],
+        "sha256": "33e36db6174b4081f21bdb502f1b3cdf5d8de90e0dec04e67af907350bb87306",
+        "groups": [
+          "core"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oh",
+    "name": "Allen Mouse Brain Connectivity Atlas · Oh et al.",
+    "papers": [
+      "10.1038/nature13186"
+    ],
+    "dataset": "https://connectivity.brain-map.org/",
+    "used_for": "Figs. 1–3,5, ED3; bilateral projection matrices and separate PPN/LDT injection experiments.",
+    "processing": [
+      "analysis/connectome.py",
+      "analysis/resolution.py",
+      "analysis/specialist.py",
+      "analysis/native_action_sign.py"
+    ],
+    "downloads": [
+      {
+        "filename": "Oh-41586_2014_BFnature13186_MOESM71_ESM.xlsx",
+        "urls": [
+          "https://static-content.springer.com/esm/art%3A10.1038%2Fnature13186/MediaObjects/41586_2014_BFnature13186_MOESM71_ESM.xlsx"
+        ],
+        "sha256": "eab971421b9597424d65547e3361e5b9d64c32bc15d21d51b94e5067482c5664",
+        "groups": [
+          "core"
+        ]
+      },
+      {
+        "filename": "Oh-41586_2014_BFnature13186_MOESM70_ESM.xlsx",
+        "urls": [
+          "https://static-content.springer.com/esm/art%3A10.1038%2Fnature13186/MediaObjects/41586_2014_BFnature13186_MOESM70_ESM.xlsx"
+        ],
+        "sha256": "2621ac4d3a23e452e8b3b72ce4dc797a6e6513826064d193002116eee5ddd573",
+        "groups": [
+          "supplement"
+        ]
+      },
+      {
+        "filename": "unilateral-264566672.json",
+        "urls": [
+          "https://api.brain-map.org/api/v2/data/query.json?criteria=model%3A%3AProjectionStructureUnionize%2Crma%3A%3Acriteria%2C%5Bsection_data_set_id%24eq264566672%5D%5Bis_injection%24eqfalse%5D%5Bhemisphere_id%24in1%2C2%5D&num_rows=all"
+        ],
+        "sha256": "22a1fd7ab499cf6e7e5c6f18902a955c26eaeb2985ee941e16c8382add04d7c9",
+        "groups": [
+          "outcome"
+        ]
+      },
+      {
+        "filename": "unilateral-267151656.json",
+        "urls": [
+          "https://api.brain-map.org/api/v2/data/query.json?criteria=model%3A%3AProjectionStructureUnionize%2Crma%3A%3Acriteria%2C%5Bsection_data_set_id%24eq267151656%5D%5Bis_injection%24eqfalse%5D%5Bhemisphere_id%24in1%2C2%5D&num_rows=all"
+        ],
+        "sha256": "87070278b6636fc728e4765171195441834ce693ffd1ee7a9484834f63865b93",
+        "groups": [
+          "outcome"
+        ]
+      }
+    ],
+    "additional_addresses": [
+      "https://connectivity.brain-map.org/projection/experiment/264566672",
+      "https://connectivity.brain-map.org/projection/experiment/267151656"
+    ]
+  },
+  {
+    "id": "ccf",
+    "name": "Allen Mouse Common Coordinate Framework v3 · Wang et al.",
+    "papers": [
+      "10.1016/j.cell.2020.04.007"
+    ],
+    "dataset": "https://atlas.brain-map.org/",
+    "used_for": "Figs. 1–3; 100-µm annotations and regional ontology used to locate the lesion and render the mesh.",
+    "processing": [
+      "analysis/connectome.py",
+      "analysis/resolution.py",
+      "analysis/display_inputs.py"
+    ],
+    "downloads": [
+      {
+        "filename": "annotation-100.nrrd",
+        "urls": [
+          "https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd",
+          "https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd?download=1"
+        ],
+        "sha256": "451e6a82f531d3db4b58056d024d3e2311703c2adc15cefa75e0268e7f0e69a4",
+        "groups": [
+          "core"
+        ]
+      },
+      {
+        "filename": "ontology.json",
+        "urls": [
+          "https://api.brain-map.org/api/v2/structure_graph_download/1.json"
+        ],
+        "sha256": "b5f0d024d1df09ee18aef15093f55240f4a70b3924ee9689add612dadff80386",
+        "groups": [
+          "core"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "huang",
+    "name": "Remote cortical activation · Huang-Hobbs et al.",
+    "papers": [
+      "10.1038/s41586-023-06267-2"
+    ],
+    "dataset": "https://www.nature.com/articles/s41586-023-06267-2",
+    "used_for": "Figs. 1,4 and ED9; original infiltration counts (Fig. 1E) and separate RCAS survival events (ED1A).",
+    "processing": [
+      "analysis/issue_menus.py",
+      "analysis/outcomes.py"
+    ],
+    "downloads": [
+      {
+        "filename": "Huang-Fig1.xlsx",
+        "urls": [
+          "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-06267-2/MediaObjects/41586_2023_6267_MOESM10_ESM.xlsx"
+        ],
+        "sha256": "14ba2791c742cbe3ecb4170b5ecd351f0d65109f894ecd85e69fbbfc07bb9f40",
+        "groups": [
+          "outcome"
+        ]
+      },
+      {
+        "filename": "Huang-Source_Data_Extended_Data_Fig._1.xlsx",
+        "urls": [
+          "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-06267-2/MediaObjects/41586_2023_6267_MOESM14_ESM.xlsx"
+        ],
+        "sha256": "15d3f75b0f1ba593728962c9994ee0b9142df2a4c0e15457995bfc2aba72e19e",
+        "groups": [
+          "outcome"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drex",
+    "name": "Cholinergic brainstem stimulation · Drexler et al.",
+    "papers": [
+      "10.1016/j.cell.2025.05.031"
+    ],
+    "dataset": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12396346.1/NIHMS2096866-supplement-Source_Data.xlsx",
+    "used_for": "Figs. 1,5 and ED3,8; Fig. 2, murine training and the pontine/thalamic PDX active and mock arms.",
+    "processing": [
+      "analysis/specialist.py",
+      "analysis/outcomes.py",
+      "analysis/native_action_sign.py"
+    ],
+    "downloads": [
+      {
+        "filename": "drexler-source-data.xlsx",
+        "urls": [
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC12396346.1/NIHMS2096866-supplement-Source_Data.xlsx"
+        ],
+        "sha256": "995440c3a57d0e4c4513726203e4a462c8d95c173c9fadf517ba0175802c435b",
+        "groups": [
+          "outcome"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guo",
+    "name": "Motor-cortex inhibition in QPP · Guo et al.",
+    "papers": [
+      "10.1158/1078-0432.CCR-23-0430"
+    ],
+    "dataset": "https://doi.org/10.1158/1078-0432.25415472.v1",
+    "used_for": "Fig. 5c; S6D and S6G are measured from the published figure; separate BLI and survival groups.",
+    "processing": [
+      "analysis/chart_readings.py",
+      "analysis/outcomes.py"
+    ],
+    "downloads": [
+      {
+        "filename": "guo-s6.pdf",
+        "urls": [
+          "https://ndownloader.figshare.com/files/45061899"
+        ],
+        "sha256": "5904629fa13bc7563ad6c9b5271393f5e5ab0b354a40d0a8c696bfb3b85ca15e",
+        "groups": [
+          "supplement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "raphe",
+    "name": "Serotonergic brainstem stimulation · Drexler et al. (preprint)",
+    "papers": [
+      "10.64898/2025.12.10.693579"
+    ],
+    "dataset": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12715541/",
+    "used_for": "Fig. 5d, ED8; Fig. 1O legend-only curve reading. The caption assigns different group identities.",
+    "processing": [
+      "analysis/chart_readings.py",
+      "analysis/outcomes.py"
+    ],
+    "additional_addresses": [
+      "https://doi.org/10.64898/2025.12.10.693579"
+    ]
+  },
+  {
+    "id": "tetz",
+    "name": "Contralateral host inputs · Tetzlaff et al.",
+    "papers": [
+      "10.1016/j.cell.2024.11.002"
+    ],
+    "dataset": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867424012765-mmc1.xlsx",
+    "used_for": "ED10a; workbook sheet Portion_contralateral_Fig5.",
+    "processing": [
+      "analysis/outcomes.py"
+    ],
+    "downloads": [
+      {
+        "filename": "tetz-original.xlsx",
+        "urls": [
+          "https://ars.els-cdn.com/content/image/1-s2.0-S0092867424012765-mmc1.xlsx"
+        ],
+        "sha256": "6e97f36ef996a4d68458cbc3227a86b7884b7c98dc4a96423320baf83ad2c150",
+        "groups": [
+          "outcome"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bouwen",
+    "name": "Peritumoral seizures · Bouwen et al.",
+    "papers": [
+      "10.1038/s41467-025-66226-5"
+    ],
+    "dataset": "https://www.nature.com/articles/s41467-025-66226-5",
+    "used_for": "ED10b; Fig. 4d native cross-sectional tumour area (mm²).",
+    "processing": [
+      "analysis/outcomes.py"
+    ],
+    "downloads": [
+      {
+        "filename": "41467_2025_66226_MOESM7_ESM.xlsx",
+        "urls": [
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC12673072.1/41467_2025_66226_MOESM7_ESM.xlsx"
+        ],
+        "sha256": "6693f4d4856702c70d25d9fbbf3c6f390fb2e7385f4ef0b1663d22c73c68901b",
+        "groups": [
+          "outcome"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nejo",
+    "name": "Glioma circuit remodelling · Nejo et al.",
+    "papers": [
+      "10.1038/s41467-025-60074-z"
+    ],
+    "dataset": "https://www.nature.com/articles/s41467-025-60074-z",
+    "used_for": "ED10c; Fig. 5c, individual survival times and event status under perampanel or control.",
+    "processing": [
+      "analysis/outcomes.py"
+    ],
+    "downloads": [
+      {
+        "filename": "41467_2025_60074_MOESM10_ESM.xlsx",
+        "urls": [
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC12098748.1/41467_2025_60074_MOESM10_ESM.xlsx"
+        ],
+        "sha256": "76e88b919fdca6c4109a346b8a8d95328031fddd1f726fc04fa7a65ba4e0a6d4",
+        "groups": [
+          "outcome"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fil",
+    "name": "OpenNeuro ds007045 · Filimonova et al.",
+    "papers": [
+      "10.1038/s41597-026-07953-2"
+    ],
+    "dataset": "https://doi.org/10.18112/openneuro.ds007045.v1.0.1",
+    "used_for": "Fig. 6; standardized pretreatment MNI lesion masks; the paper used the public dataset derivatives.",
+    "processing": [
+      "analysis/human_mri.py",
+      "analysis/display_inputs.py"
+    ],
+    "additional_addresses": [
+      "https://openneuro.org/datasets/ds007045",
+      "https://github.com/OpenNeuroDatasets/ds007045"
+    ],
+    "access_note": "Place the original *_MNI152_tumor-mask.nii.gz files below openneuro-masks/. The hosted DOI is a versioned data citation; source-object identities were checked in the original analysis."
+  },
+  {
+    "id": "penn",
+    "name": "UPenn-GBM release 2, The Cancer Imaging Archive · Bakas et al.",
+    "papers": [
+      "10.1038/s41597-022-01560-7"
+    ],
+    "dataset": "https://doi.org/10.7937/TCIA.709X-DN49",
+    "used_for": "Fig. 6; presurgical SRI-aligned reviewed or automated labels, one preferred mask per individual.",
+    "processing": [
+      "analysis/human_mri.py",
+      "analysis/template_registration.py",
+      "analysis/display_inputs.py"
+    ],
+    "additional_addresses": [
+      "https://www.cancerimagingarchive.net/collection/upenn-gbm/",
+      "https://huggingface.co/datasets/MedOtter/UPENN-GBM/tree/662f85bd477f2f6306c0702d2e44301b716ae45c"
+    ],
+    "access_note": "Place original UPENN-GBM-*_11_*segm.nii.gz files under upenn-masks/ or upenn-official/. Reviewed masks have priority. Cite the TCIA data DOI and the cohort paper."
+  },
+  {
+    "id": "enigma",
+    "name": "Human structural connectome · ENIGMA Toolbox",
+    "papers": [
+      "10.1038/s41592-021-01186-4",
+      "10.1016/j.neuroimage.2013.05.041"
+    ],
+    "dataset": "https://github.com/MICA-MNI/ENIGMA/tree/b08974b55243060cbc1fad12c87048037446e8f7/enigmatoolbox/datasets/matrices/hcp_connectivity",
+    "used_for": "Fig. 6; 82-area structural matrix and its ordered labels.",
+    "processing": [
+      "analysis/human_mri.py"
+    ],
+    "downloads": [
+      {
+        "filename": "strucMatrix_with_sctx.csv",
+        "urls": [
+          "https://raw.githubusercontent.com/MICA-MNI/ENIGMA/b08974b55243060cbc1fad12c87048037446e8f7/enigmatoolbox/datasets/matrices/hcp_connectivity/strucMatrix_with_sctx.csv"
+        ],
+        "sha256": "ee3825eed9d83786fbfa4804c13c78ef4b94267ad48b517e2a732f2c05300634",
+        "groups": [
+          "templates"
+        ]
+      },
+      {
+        "filename": "strucLabels_with_sctx.csv",
+        "urls": [
+          "https://raw.githubusercontent.com/MICA-MNI/ENIGMA/b08974b55243060cbc1fad12c87048037446e8f7/enigmatoolbox/datasets/matrices/hcp_connectivity/strucLabels_with_sctx.csv"
+        ],
+        "sha256": "331333840228ccb9489d7b63f6d12c08bef9ee12ec0fbe95e27b7d86759ce97a",
+        "groups": [
+          "templates"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dk",
+    "name": "Desikan–Killiany parcellation · NiSpace volumetric distribution",
+    "papers": [
+      "10.1016/j.neuroimage.2006.01.021"
+    ],
+    "dataset": "https://github.com/leondlotter/nispace-data/tree/18bb94553422084013b23b490ebdd302aff547bf/parcellation/DesikanKilliany",
+    "used_for": "Fig. 6 and ED5; DK regional labels in MNI152NLin6Asym, 68 cortical areas.",
+    "processing": [
+      "analysis/human_mri.py",
+      "analysis/wustl_4dfp.py",
+      "analysis/display_inputs.py"
+    ],
+    "downloads": [
+      {
+        "filename": "dk68.nii.gz",
+        "urls": [
+          "https://raw.githubusercontent.com/leondlotter/nispace-data/18bb94553422084013b23b490ebdd302aff547bf/parcellation/DesikanKilliany/MNI152NLin6Asym/parc-DesikanKilliany_space-MNI152NLin6Asym.label.nii.gz"
+        ],
+        "sha256": "87e8401150f09fb5d59763174f5b48ae4a997a1137bddb65887a1239a8d358fd",
+        "groups": [
+          "templates"
+        ]
+      },
+      {
+        "filename": "dk68-label.txt",
+        "urls": [
+          "https://raw.githubusercontent.com/leondlotter/nispace-data/18bb94553422084013b23b490ebdd302aff547bf/parcellation/DesikanKilliany/MNI152NLin6Asym/parc-DesikanKilliany_space-MNI152NLin6Asym.label.txt"
+        ],
+        "sha256": "1de37ace51df05bbd46fc6eb7ce00998100f5bc3b98bd7566003b1db2f6b11aa",
+        "groups": [
+          "templates"
+        ]
+      }
+    ],
+    "additional_addresses": [
+      "https://doi.org/10.12751/g-node.2mnxpm"
+    ]
+  },
+  {
+    "id": "sri",
+    "name": "SRI24 adult brain template · Rohlfing et al.",
+    "papers": [
+      "10.1002/hbm.20906"
+    ],
+    "dataset": "https://www.nitrc.org/projects/sri24/",
+    "used_for": "Fig. 6; SRI SPGR template for UPenn registration.",
+    "processing": [
+      "analysis/template_registration.py"
+    ],
+    "downloads": [
+      {
+        "filename": "spgr.nii",
+        "urls": [
+          "https://www.nitrc.org/frs/download.php/4499/sri24_anatomy_nifti.zip"
+        ],
+        "sha256": "b6a90a8896eb66fc05e9819a8a6554e8c8a788568b0c949603a2cc0f8722417c",
+        "member": "sri24/spgr.nii",
+        "groups": [
+          "templates"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tf",
+    "name": "MNI152NLin6Asym · TemplateFlow",
+    "papers": [
+      "10.1038/s41592-022-01681-2"
+    ],
+    "dataset": "https://github.com/templateflow/tpl-MNI152NLin6Asym",
+    "used_for": "Fig. 6; nonlinear asymmetric reference T1w and brain mask at 2 mm.",
+    "processing": [
+      "analysis/template_registration.py"
+    ],
+    "downloads": [
+      {
+        "filename": "MNI-T1.nii.gz",
+        "urls": [
+          "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_T1w.nii.gz",
+          "https://s3.amazonaws.com/templateflow/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_T1w.nii.gz"
+        ],
+        "sha256": "2a814da50173599a857d96246dc057d548072bd6dffa499f75724dbad20792b1",
+        "groups": [
+          "templates"
+        ]
+      },
+      {
+        "filename": "MNI-brain.nii.gz",
+        "urls": [
+          "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_desc-brain_mask.nii.gz",
+          "https://s3.amazonaws.com/templateflow/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_desc-brain_mask.nii.gz"
+        ],
+        "sha256": "e4e2b284170271afdafe26ac0997b2af5a0f5ddac35e28a7e796b52e8bc5adb1",
+        "groups": [
+          "templates"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yang",
+    "name": "Basal forebrain glioblastoma circuitry · Yang et al.",
+    "papers": [
+      "10.1016/j.ccell.2025.07.024"
+    ],
+    "dataset": "https://ars.els-cdn.com/content/image/1-s2.0-S1535610825003307-mmc1.pdf",
+    "used_for": "ED1,2; supplementary figures S9/S10, grouped BLI and survival from the original vector plots.",
+    "processing": [
+      "analysis/yang_figure.py",
+      "analysis/chart_readings.py"
+    ],
+    "downloads": [
+      {
+        "filename": "yang-supp.pdf",
+        "urls": [
+          "https://ars.els-cdn.com/content/image/1-s2.0-S1535610825003307-mmc1.pdf"
+        ],
+        "sha256": "1a7cea476547913d0489c75a923a149a7aa84337e08cea894c252dc29f0aad52",
+        "groups": [
+          "supplement"
+        ]
+      }
+    ],
+    "access_note": "Save the publisher's supplementary PDF containing S9 and S10 as yang-supp.pdf. The reader uses original plot paths and axes."
+  },
+  {
+    "id": "bocc",
+    "name": "Clinical prehabilitation · Boccuni et al.",
+    "papers": [
+      "10.1007/s11060-024-04774-4"
+    ],
+    "dataset": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11447047.1/11060_2024_4774_MOESM1_ESM.pdf",
+    "used_for": "ED4; native printed before/after volumes and Table 1 treatment intervals.",
+    "processing": [
+      "analysis/clinical_volumes.py"
+    ],
+    "downloads": [
+      {
+        "filename": "boccuni-si.pdf",
+        "urls": [
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC11447047.1/11060_2024_4774_MOESM1_ESM.pdf"
+        ],
+        "sha256": "155d449a18cd9aa381ee05838562586d7092f68f2d08ada8bad76b96e875c391",
+        "groups": [
+          "supplement"
+        ]
+      },
+      {
+        "filename": "boccuni.xml",
+        "urls": [
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC11447047.1/PMC11447047.1.xml"
+        ],
+        "sha256": "4532508de6c81b4af831e87d2e046eaa832463557b865f84d22d5ff0664fba78",
+        "groups": [
+          "supplement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ghent",
+    "name": "Ghent Brain Tumor Connectomics · Aerts et al.",
+    "papers": [
+      "10.1038/s41597-022-01806-4",
+      "10.1523/ENEURO.0083-18.2018",
+      "10.1016/j.neuroimage.2020.116738"
+    ],
+    "dataset": "https://doi.org/10.18112/openneuro.ds001226.v5.0.1",
+    "used_for": "ED5; presurgical TVB native DK68 functional time series.",
+    "processing": [
+      "analysis/functional.py",
+      "analysis/rank_profile.py",
+      "analysis/functional_gain.py"
+    ],
+    "additional_addresses": [
+      "https://openneuro.org/datasets/ds001226/versions/5.0.1"
+    ],
+    "access_note": "Use the presurgical release and its FC.mat time series. The same authors also provide a postoperative dataset."
+  },
+  {
+    "id": "stl",
+    "name": "Washington University retrospective tumour fMRI · Leuthardt et al.",
+    "papers": [
+      "10.1016/j.nic.2017.06.011",
+      "10.1371/journal.pone.0236423"
+    ],
+    "dataset": "https://doi.org/10.18112/openneuro.ds005003.v2.0.0",
+    "used_for": "ED5; original 4dfp residual time series and intact voxel grid.",
+    "processing": [
+      "analysis/wustl_4dfp.py",
+      "analysis/functional.py",
+      "analysis/rank_profile.py",
+      "analysis/functional_gain.py"
+    ],
+    "downloads": [
+      {
+        "filename": "mni-to-711-fsl.mat",
+        "urls": [
+          "https://raw.githubusercontent.com/DosenbachGreene/processing_pipeline/8be76287c68caf556ed96ba42d116c02a9b77c66/tools/FSLTransforms/MNI152_T1_to_711-2B_333.mat"
+        ],
+        "sha256": "882affe2e789d770557667b58bfc81618106d31ff0cf7834ebbe6b98cbe17dff",
+        "groups": [
+          "functional"
+        ]
+      },
+      {
+        "filename": "mni-to-711-1mm.mat",
+        "urls": [
+          "https://raw.githubusercontent.com/DosenbachGreene/processing_pipeline/8be76287c68caf556ed96ba42d116c02a9b77c66/tools/FSLTransforms/MNI152_T1_to_711-2B_111.mat"
+        ],
+        "sha256": "47d9f143e83eb4daac0e7c014f1dc234750ffc3ebb7eb14112fdeaecd09bd9a9",
+        "groups": [
+          "functional"
+        ]
+      },
+      {
+        "filename": "711-1to3-fsl.mat",
+        "urls": [
+          "https://raw.githubusercontent.com/DosenbachGreene/processing_pipeline/8be76287c68caf556ed96ba42d116c02a9b77c66/tools/FSLTransforms/711-2B_111_to_711-2B_333.mat"
+        ],
+        "sha256": "ca38bab331c4a2a72d704f631949addd76d6e103fe37dcfcbf76c5bc1f8866c7",
+        "groups": [
+          "functional"
+        ]
+      }
+    ],
+    "additional_addresses": [
+      "https://openneuro.org/datasets/ds005003/versions/2.0.0",
+      "https://github.com/OpenNeuroDatasets/ds005003/blob/2.0.0/dataset_description.json"
+    ],
+    "access_note": "The release requests both publications. Download fda_language.tar.gz and the 711-space transforms linked below."
+  },
+  {
+    "id": "es",
+    "name": "Concurrent intracranial stimulation and fMRI · Thompson et al.",
+    "papers": [
+      "10.1038/s41597-020-00595-y"
+    ],
+    "dataset": "https://doi.org/10.18112/openneuro.ds002799.v1.0.4",
+    "used_for": "ED5; BIDS timing, motion covariates and observed receiver responses to experimental stimulation.",
+    "processing": [
+      "analysis/surface_parcels.py",
+      "analysis/functional.py",
+      "analysis/functional_gain.py"
+    ],
+    "downloads": [
+      {
+        "filename": "fsavg5-L-dk.label.gii",
+        "urls": [
+          "https://templateflow.s3.amazonaws.com/tpl-fsaverage/tpl-fsaverage_hemi-L_den-10k_atlas-Desikan2006_seg-aparc_dseg.label.gii",
+          "https://s3.amazonaws.com/templateflow/tpl-fsaverage/tpl-fsaverage_hemi-L_den-10k_atlas-Desikan2006_seg-aparc_dseg.label.gii"
+        ],
+        "sha256": "0d7e68e9e19c345ddc6286e1b32b706b543b965a1ef4a3cfa005901a67a80096",
+        "groups": [
+          "functional"
+        ]
+      },
+      {
+        "filename": "fsavg5-R-dk.label.gii",
+        "urls": [
+          "https://templateflow.s3.amazonaws.com/tpl-fsaverage/tpl-fsaverage_hemi-R_den-10k_atlas-Desikan2006_seg-aparc_dseg.label.gii",
+          "https://s3.amazonaws.com/templateflow/tpl-fsaverage/tpl-fsaverage_hemi-R_den-10k_atlas-Desikan2006_seg-aparc_dseg.label.gii"
+        ],
+        "sha256": "5aab7074118df85cf9654172bb829dcc0504431ae2ba6c1dca128aa3b6bbb3dc",
+        "groups": [
+          "functional"
+        ]
+      }
+    ],
+    "additional_addresses": [
+      "https://openneuro.org/datasets/ds002799/versions/1.0.4"
+    ]
+  },
+  {
+    "id": "chen",
+    "name": "Olfactory sensory perturbation · Chen et al.",
+    "papers": [
+      "10.1038/s41586-022-04719-9"
+    ],
+    "dataset": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-022-04719-9/MediaObjects/41586_2022_4719_MOESM14_ESM.xlsx",
+    "used_for": "ED6; paired left/right olfactory bulb volumes in the Fig. 2 workbook.",
+    "processing": [
+      "analysis/olfactory.py"
+    ],
+    "downloads": [
+      {
+        "filename": "chen-fig2.xlsx",
+        "urls": [
+          "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-022-04719-9/MediaObjects/41586_2022_4719_MOESM14_ESM.xlsx"
+        ],
+        "sha256": "cf416098f6e7ae63c1f9e2d3c13962fd4ddd49c93d8e8e97eefcd9596a705f23",
+        "groups": [
+          "supplement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ge",
+    "name": "Human organoid microenvironment perturbation · Ge et al.",
+    "papers": [
+      "10.1016/j.celrep.2025.116848"
+    ],
+    "dataset": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12950190.1/NIHMS2142942-supplement-2.xlsx",
+    "used_for": "ED7; native Tables S1, S4 and S5, preserving human donor identity.",
+    "processing": [
+      "analysis/organoid.py"
+    ],
+    "downloads": [
+      {
+        "filename": "ge-tables.xlsx",
+        "urls": [
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC12950190.1/NIHMS2142942-supplement-2.xlsx"
+        ],
+        "sha256": "ea885b262daf3b42de517593988151bd2d1617d34c8b346291385efca23b5ecb",
+        "groups": [
+          "supplement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scalera",
+    "name": "GABAergic circuits in GL261 · Scalera et al. (preprint)",
+    "papers": [
+      "10.64898/2026.08.26.747200"
+    ],
+    "dataset": "https://doi.org/10.64898/2026.08.26.747200",
+    "used_for": "ED8; Fig. 1I/J and 2F/G, group MRI data read from published plots.",
+    "processing": [
+      "analysis/chart_readings.py"
+    ]
+  }
+]
