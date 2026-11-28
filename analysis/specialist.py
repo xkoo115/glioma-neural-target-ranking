@@ -5,6 +5,7 @@ import json
 import sys
 from itertools import combinations
 from pathlib import Path
+from math import comb
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
@@ -26,6 +27,66 @@ def save(name, d):
         d.to_csv(OUT / name, index=False, float_format="%.12g")
     else:
         (OUT / name).write_text(json.dumps(d, indent=2, sort_keys=True) + "\n")
+
+
+def pdx_contrasts(animals):
+    """Summarize the native PDX observations and the two primary-source count discrepancies."""
+    # Figure 2F/H captions give these denominators in the order mock, PPN, LDT.
+    caption_counts = {
+        "pons": {"mock": 5, "PPN": 5, "LDT": 5},
+        "thalamus": {"mock": 4, "PPN": 4, "LDT": 5},
+    }
+    rng = np.random.default_rng(27112026)
+    arm_rows, comparisons = [], []
+    for place, cohort in animals.groupby("placement", sort=False):
+        bounds, samples, bootstrap = {}, {}, {}
+        for arm, group in cohort.groupby("arm", sort=False):
+            y = group.proliferation.to_numpy(float)
+            total = caption_counts[place][arm]
+            if len(y) > total or not np.all((0 <= y) & (y <= 100)):
+                raise ValueError("Unexpected EdU measurements or denominator in " + place)
+            samples[arm] = y
+            bootstrap[arm] = rng.choice(y, (50000, len(y)), replace=True).mean(axis=1)
+            missing = total - len(y)
+            bounds[arm] = (y.sum() / total, (y.sum() + 100 * missing) / total)
+            arm_rows.append(
+                dict(
+                    placement=place,
+                    arm=arm,
+                    workbook_n=len(y),
+                    caption_n=total,
+                    measured_mean_pct=y.mean(),
+                    caption_mean_low=bounds[arm][0],
+                    caption_mean_high=bounds[arm][1],
+                )
+            )
+        a, b = samples["PPN"], samples["LDT"]
+        diff = a.mean() - b.mean()
+        pooled = np.r_[a, b]
+        assignments = np.array(list(combinations(range(len(pooled)), len(a))))
+        sums = pooled[assignments].sum(axis=1)
+        permuted = sums / len(a) - (pooled.sum() - sums) / len(b)
+        ci = np.quantile(bootstrap["PPN"] - bootstrap["LDT"], [0.025, 0.975])
+        comparisons.append(
+            dict(
+                placement=place,
+                n_ppn=len(a),
+                n_ldt=len(b),
+                ppn_minus_ldt_pp=diff,
+                bootstrap_low=ci[0],
+                bootstrap_high=ci[1],
+                assignments=comb(len(pooled), len(a)),
+                exact_p=np.mean(np.abs(permuted) >= abs(diff) - 1e-10),
+                caption_diff_low=bounds["PPN"][0] - bounds["LDT"][1],
+                caption_diff_high=bounds["PPN"][1] - bounds["LDT"][0],
+            )
+        )
+    table = pd.DataFrame(comparisons)
+    order = table.exact_p.sort_values()
+    adjusted = np.maximum.accumulate(order.to_numpy() * np.arange(len(order), 0, -1))
+    table.loc[order.index, "holm_p"] = np.minimum(1, adjusted)
+    save("pdx-arm-count-audit.csv", pd.DataFrame(arm_rows))
+    save("pdx-active-contrasts.csv", table)
 
 
 def acute_model():
@@ -78,8 +139,6 @@ def acute_model():
             "direct": delta[i, 0],
             "nearest": delta[i, 3],
             "site lookup": train[loc]["PPN"] - train[loc]["LDT"],
-            "fixed PPN": 1.0,
-            "fixed LDT": -1.0,
         }
         for meth, score in raw.items():
             if abs(score) < 1e-10:
@@ -95,6 +154,17 @@ def acute_model():
                     driver=driver,
                     lower_activation_choice=lower,
                     margin=score,
+                )
+            )
+        # An always-activate control directly specifies its delivered action.
+        for site in TR:
+            pred.append(
+                dict(
+                    placement=loc,
+                    method="fixed " + site,
+                    driver=None,
+                    lower_activation_choice=site,
+                    margin=None,
                 )
             )
     save("native-action-features.csv", pd.DataFrame(frows))
@@ -139,12 +209,16 @@ def acute_model():
                 )
     animals = pd.DataFrame(measures)
     save("pdx-native-animals.csv", animals)
+    pdx_contrasts(animals)
     means = animals.groupby(["placement", "arm"]).proliferation.mean()
     out = []
     for v in pred:
         l = v["placement"]
         m = means.loc[l]
-        higher = "PPN" if m["PPN"] > m["LDT"] else "LDT"
+        active = m[["PPN", "LDT"]]
+        tied = abs(m["PPN"] - m["LDT"]) < 1e-10
+        higher = "tie" if tied else active.idxmax()
+        lower = "tie" if tied else active.idxmin()
         chosen = (
             (m["PPN"] + m["LDT"]) / 2
             if v["lower_activation_choice"] == "tie"
@@ -154,7 +228,7 @@ def acute_model():
             dict(
                 **v,
                 measured_higher=higher,
-                correct=int(higher == v["driver"]),
+                correct=int(tied or v["lower_activation_choice"] == lower),
                 chosen_edu=chosen,
                 mock_edu=m["mock"],
                 chosen_minus_mock=chosen - m["mock"],

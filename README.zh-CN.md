@@ -15,7 +15,7 @@
 使用 Python 3.12。下面的命令从作者公开的原始数表重跑小鼠核心实验，生成正文图 1–4 和扩展图 10。
 
 ~~~sh
-git clone --depth 1 --branch paper-v1 https://github.com/xkoo115/glioma-neural-target-ranking.git
+git clone --depth 1 --branch paper-v1.1 https://github.com/xkoo115/glioma-neural-target-ranking.git
 cd glioma-neural-target-ranking
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -44,16 +44,16 @@ python run.py figures 1 2 3 4 ED10
 | 问题 | 实测结果 |
 |---|---|
 | **能否找到最强的神经输入来源？** | 在纹状体、运动皮层和丘脑三个植入位置，改进模型分别把实测第一来源排在**第 3、1、5 名**，使用相同坐标的最近位点规则排在**第 1、2、8 名**。三个位置来自同一株参与方法开发的细胞系，评估时逐位置留出。[Hsieh 等](https://doi.org/10.1073/pnas.2417420121) |
-| **能否判断两个来源何时换序？** | 同时留出两个被比较的位置后，模型恢复了 **8/17** 个严格换序。最近规则也恢复了这 8 个，另外还恢复了 3 个，共 **11/17**。[逐对评估](analysis/portability_audit.py) |
-| **真实疗效支持哪个位点？** | 在必须选择一侧皮层激活的实验中，模型选对侧，最近规则选病灶同侧。相对于各自的溶媒对照，对侧激活引起的浸润增幅多了 **40.11 个百分点**。另一项生存实验只比较了对侧激活和溶媒，两种位点对生存的差异仍待检验。[Huang-Hobbs 等](https://doi.org/10.1038/s41586-023-06267-2) |
+| **能否判断两个来源何时换序？** | 同时留出被比较的两份 Hsieh 细区谱后，模型恢复了 **8/17** 个严格换序。最近规则也恢复了这 8 个，另外还恢复了 3 个，共 **11/17**。训练仍保留全部 Sun 粗区数据，包括运动皮层植入位置。[逐对评估](analysis/portability_audit.py) |
+| **真实疗效支持哪个位点？** | 在必须选择一侧皮层激活的实验中，模型选对侧，最近规则选病灶同侧。两种程序都在出生后第 30 天检查病灶对侧皮层。相对于各自溶媒，对侧激活组的肿瘤阳性切片比例增幅多了 **40.11 个百分点**。另一项生存实验只比较了对侧激活和溶媒，两种位点对生存的差异仍待检验。[Huang-Hobbs 等](https://doi.org/10.1038/s41586-023-06267-2) |
 
 ## 按实验复现
 
 | 实验 | 输入与入口 |
 |---|---|
-| **两处脑干核团的实际干预** | 同一供体的移植材料分别植入桥脑和丘脑。PPN/LDT 专用示踪模型和按病灶位置查表，都找到了激活后增殖较低的核团。原始工作簿的终点为 24 小时 EdU。[专用模型](analysis/specialist.py) · [Drexler 等](https://doi.org/10.1016/j.cell.2025.05.031) |
+| **两处脑干核团的实际干预** | 同一供体的移植材料分别植入桥脑和丘脑。PPN/LDT 专用示踪模型和按病灶位置查表，都找到了激活后增殖较低的核团。终点是 24 小时 EdU。两位置等权时，模型和查表所选组的增殖均值均为 16.27%，固定激活 PPN 为 24.58%，固定激活 LDT 为 24.31%，假刺激为 15.58%。与原图图注相比，原始工作簿的桥脑假刺激组和丘脑 LDT 组各少一个数值。[专用模型](analysis/specialist.py) · [Drexler 等](https://doi.org/10.1016/j.cell.2025.05.031) |
 | **人体 MRI · 正文图 6** | 按数据目录获取 OpenNeuro 和 UPenn 的术前分割掩模。完成示踪拟合后，依次执行 `python run.py fetch templates`、`python run.py human`、`python run.py figures 6`。单独训练的人体迁移模型评估了 **137 位患者**的解剖提名及稳定性。这些患者缺少与提名靶点相配的抗肿瘤刺激结局。[MRI 处理](analysis/human_mri.py) · [数据目录](DATASETS.md) |
-| **从原文图读数 · 正文图 5** | 图 5c、d 使用 QPP 和中缝核研究的已发表图。按下方的校准和分组说明在本地取点，再运行 `outcomes` 和 `figures 5`。中缝核原图的图例与图注给出了不同的分组定义。[本地取点工具](analysis/chart_readings.py) |
+| **从原文图读数 · 正文图 5** | 图 5c、d 使用 QPP 和中缝核研究的已发表图。QPP 同侧抑制的第 21 天 BLI 均值为溶媒组的 0.489 倍。另一批动物的图读中位生存约为 37 天和 28 天。模型和最近规则选中了同一位置，对侧抑制未测。按下方的校准和分组说明在本地取点，再运行 `outcomes` 和 `figures 5`。中缝核原图的图例与图注给出了不同的分组定义。[本地取点工具](analysis/chart_readings.py) |
 | **功能影像与辅助实验** | `python run.py fetch functional` 获取功能影像使用的模板和变换。`python run.py fetch supplement` 和 `python run.py secondary` 依次获取和处理预康复体积配对、双侧嗅球体积和类器官供体结局。[功能数据处理](analysis/functional.py) · [患者层面比较](analysis/functional_gain.py) · [各数据集对应脚本](DATASETS.md) |
 
 <details>
@@ -65,6 +65,10 @@ python run.py figures 1 2 3 4 ED10
 
 </details>
 
+公开绘图命令覆盖正文图 1–6 和扩展图 9、10。扩展图 1–8 的输入和相应脚本见数据目录。扩展图 1、3、8 的历史读图监督分析和扩展图 5 的留出配对构造还用到核心流程以外的处理步骤。
+
+PDX 两个实测位点的差值、精确检验和图注人数核对结果保存在 `work/results/specialist/`。录入 S6D 的本地图读数后，QPP 比值、条件重抽样区间与精确秩检验保存在 `work/results/challenge/qpp-figure-check/qpp-day21-summary.csv`。
+
 ## 数据与引用
 
-[数据与代码目录](DATASETS.md) 将 **25 项公开资源**逐一对应到原始论文、数据入口和处理脚本。复用实验时，请引用相应的原始数据集和论文。`paper-v1` 标签标识本文使用的公开代码版本。
+[数据与代码目录](DATASETS.md) 将 **25 项公开资源**逐一对应到原始论文、数据入口和处理脚本。复用实验时，请引用相应的原始数据集和论文。`paper-v1.1` 标签标识本文使用的公开代码版本。

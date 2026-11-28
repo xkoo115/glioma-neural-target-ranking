@@ -44,10 +44,10 @@ def framework(zh=False):
     )
     a = ax(f, [0.025, 0.48, 0.51, 0.35])
     mesh(a)
-    a.plot([0.06, 0.19], [0.02, 0.02], transform=a.transAxes, color=SLATE, lw=0.85)
+    a.plot([0.06, 0.19], [0.085, 0.085], transform=a.transAxes, color=SLATE, lw=0.85)
     a.text(
         0.125,
-        0.048,
+        0.115,
         t("A  →  P", "前  →  后"),
         transform=a.transAxes,
         ha="center",
@@ -128,7 +128,7 @@ def framework(zh=False):
     f.text(
         0.035,
         0.394,
-        t("c   Read the independent endpoint at its own scale", "c   在各自的尺度上核对独立证据"),
+        t("c   Evaluate each experimental endpoint", "c   分别检验各实验的实测终点"),
         weight="bold",
         fontsize=8.5,
     )
@@ -137,21 +137,21 @@ def framework(zh=False):
             0.040,
             t("Input tracing", "示踪来源"),
             t("20 hosts  /  3 donors", "20 个宿主 / 3 个供体"),
-            t("Regional neuron counts", "原始区域神经元计数"),
+            t("Pooled traced neurons", "合并显示的示踪神经元数"),
             BLUE,
         ),
         (
             0.359,
             t("Site perturbation", "实际位点干预"),
             t("2 placements  /  1 donor", "2 个植入位置 / 1 个供体"),
-            t("PPN or LDT activation, 24 h", "PPN 或 LDT 激活，24 小时"),
+            t("EdU-positive tumour cells at 24 h (%)", "激活后 24 小时 EdU 阳性肿瘤细胞（%）"),
             TEAL,
         ),
         (
             0.677,
-            t("Tumour control", "实际控瘤"),
+            t("Tumour outcome", "肿瘤结局"),
             t("9 activated  /  11 vehicle", "9 只激活 / 11 只对照"),
-            t("Survival in a separate glioma model", "另一胶质瘤模型的实际生存"),
+            t("Survival probability in the RCAS model", "RCAS 模型中的生存概率"),
             AMBER,
         ),
     ]
@@ -166,8 +166,13 @@ def framework(zh=False):
     a.bar(range(5), ct, color=BLUE, width=0.68)
     a.set(xticks=range(5), xticklabels=list(ct.index))
     a.tick_params(axis="x", labelrotation=24, labelsize=5.7)
-    a.yaxis.set_visible(False)
-    a.spines["left"].set_visible(False)
+    from matplotlib.ticker import FuncFormatter, MaxNLocator
+
+    a.yaxis.set_major_locator(MaxNLocator(nbins=2, integer=True))
+    a.yaxis.set_major_formatter(
+        FuncFormatter(lambda value, _: f"{value / 1000:g}k" if value >= 1000 else f"{value:g}")
+    )
+    a.tick_params(axis="y", labelsize=5.5, pad=1)
     a = ax(f, [0.376, 0.073, 0.226, 0.167])
     h = csv("source-data/specialist/pdx-observations.csv")
     for j, ((l, k), v) in enumerate(h[h.arm != "mock"].groupby(["placement", "arm"])):
@@ -177,15 +182,15 @@ def framework(zh=False):
         )
         a.hlines(arr.mean(), j - 0.25, j + 0.25, color=INK, lw=0.8)
     a.set(xticks=[0.5, 2.5], xticklabels=[t("Pons", "桥脑"), t("Thalamus", "丘脑")])
-    a.yaxis.set_visible(False)
-    a.spines["left"].set_visible(False)
+    a.set(ylim=(0, 42), yticks=[0, 20, 40])
+    a.tick_params(axis="y", labelsize=5.5, pad=1)
     a = ax(f, [0.694, 0.073, 0.251, 0.167])
     h = csv("challenge/huang-survival-km.csv")
     for k, co in [("CNO", AMBER), ("Saline", SLATE)]:
         s = h[h.arm == k]
         a.step(np.r_[0, s.day], np.r_[1, s.survival], where="post", color=co, lw=1.55)
-    a.set(xlim=(0, 149), ylim=(-0.02, 1.04), xticks=[0, 60, 120], yticks=[])
-    a.spines["left"].set_visible(False)
+    a.set(xlim=(0, h.day.max() + 3), ylim=(-0.02, 1.04), xticks=[0, 60, 120], yticks=[0, 1])
+    a.tick_params(axis="y", labelsize=5.5, pad=1)
     a.set_xlabel(t("Days", "天"), labelpad=0)
     finish(f, "framework-zh" if zh else "Fig1", True)
     plt.rcParams["font.family"] = "DejaVu Sans"
@@ -283,9 +288,14 @@ def diagnosis():
     for loc, c, mark in zip(LOCS, [BLUE, PURPLE, TEAL], ["s", "o", "D"]):
 
         def get(var, m):
-            return int(
-                v[(v.variant == var) & (v.method == m) & (v.placement == loc)].winner_rank.iloc[0]
-            )
+            geometry = "parcel" if var == "pooled hierarchy" else "coord"
+            subset = v[
+                (v.variant == var)
+                & (v.geometry == geometry)
+                & (v.method == m)
+                & (v.placement == loc)
+            ]
+            return int(subset.winner_rank.item())
 
         vv = [
             hi.loc[loc, "measured_winner_rank"],
@@ -335,7 +345,7 @@ def diagnosis():
 def switches():
     f = canvas(
         "Anatomical transfer under matched nomination budgets",
-        "Both lesion locations are excluded together when scoring a reversal. Each row is a source comparison, not a new donor.",
+        "Both fine profiles are withheld together. Broad training data are retained. Each row compares sources in one LN229 line.",
         5.7,
     )
     g = csv("results/strict-joint-methods.csv")

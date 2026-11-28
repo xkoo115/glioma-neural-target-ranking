@@ -235,12 +235,12 @@ def run():
     enter(
         "Huang_IUE",
         "invasion",
-        "Fig 1E harvest",
+        "postnatal day 30",
         True,
         True,
         True,
         "secondary",
-        "excess infiltration vs side-matched vehicle, pp",
+        "difference vs side-matched vehicle in sampled sections with tumour in contralateral cortex, pp",
         {"local_ipsi": differences[0]["value"], "local_contra": differences[1]["value"]},
     )
     for cid in ["Huang_RCAS", "Huang_RCAS_full"]:
@@ -294,15 +294,11 @@ def run():
             for comparator in ["nearest_site", "direct_driver", "distance_driver", "local_contact"]:
                 a = calls.loc[cid, model] if cid in calls.index else None
                 b = calls.loc[cid, comparator] if cid in calls.index else None
-                two = bool(a and b and a != b and a in vals and b in vals)
+                ai_observed = a in vals and np.isfinite(vals[a])
+                rule_observed = b in vals and np.isfinite(vals[b])
+                two = bool(a != b and ai_observed and rule_observed)
                 known = bool(
-                    a
-                    and b
-                    and a != b
-                    and two
-                    and r.native
-                    and r.site_key_secure
-                    and r.comparable_neural_programme
+                    two and r.native and r.site_key_secure and r.comparable_neural_programme
                 )
                 dlt = (vals[a] - vals[b]) if two else np.nan
                 wins = "unresolved"
@@ -319,8 +315,8 @@ def run():
                         comparator=comparator,
                         ai=a,
                         rule=b,
-                        ai_observed=(a in vals),
-                        rule_observed=(b in vals),
+                        ai_observed=ai_observed,
+                        rule_observed=rule_observed,
                         two_distinct_observed=two,
                         native=bool(r.native),
                         site_key_secure=bool(r.site_key_secure),

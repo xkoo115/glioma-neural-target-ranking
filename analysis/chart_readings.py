@@ -1,9 +1,11 @@
 """Calibrate and digitize a published plot locally. Each series keeps its source provenance."""
 
 import argparse
+from itertools import combinations
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from scipy.stats import rankdata
 
 
 def pick(pdf_path, page_number, section, series, kind, x0, x1, y0, y1, out):
@@ -49,10 +51,20 @@ def pick(pdf_path, page_number, section, series, kind, x0, x1, y0, y1, out):
 
 
 def survival_summary(points, horizon):
+    if not np.isfinite(horizon) or horizon <= 0:
+        raise ValueError("The survival horizon must be positive and finite")
     q = points[["x", "y"]].sort_values("x", kind="stable")
     t = q.x.to_numpy(float)
     s = q.y.to_numpy(float)
-    if not len(t) or (t < 0).any() or (s < 0).any() or (s > 1).any() or (np.diff(s) > 1e-8).any():
+    if (
+        not len(t)
+        or not np.isfinite(t).all()
+        or not np.isfinite(s).all()
+        or (t < 0).any()
+        or (s < 0).any()
+        or (s > 1).any()
+        or (np.diff(s) > 1e-8).any()
+    ):
         raise ValueError("Expected a non-increasing survival curve on a 0–1 scale")
     if t[0] > 0:
         t = np.r_[0, t]
@@ -60,13 +72,20 @@ def survival_summary(points, horizon):
     if t[0] != 0 or s[0] < 1 - 1e-8:
         raise ValueError("Survival curves must start at 1")
     median = float(t[s <= 0.5][0]) if (s <= 0.5).any() else np.nan
+    if t[-1] < horizon and s[-1] > 0:
+        return median, np.nan
     lengths = np.diff(np.clip(np.r_[t, horizon], 0, horizon))
     return median, float(lengths @ s)
 
 
 def optional_results(data, output):
     path = data / "chart-readings.csv"
+    folder = output / "qpp-figure-check"
+    qpp_files = [folder / "qpp-day21-dots.csv", folder / "qpp-day21-summary.csv"]
+    raphe_file = output / "raphe-legend-sensitivity.csv"
     if not path.is_file():
+        for result in [*qpp_files, raphe_file]:
+            result.unlink(missing_ok=True)
         return {}, None
     readings = pd.read_csv(path)
     qpp = {}
@@ -75,14 +94,43 @@ def optional_results(data, output):
     if not dots.empty:
         if dots.groupby("series").size().to_dict() != {"control": 6, "inhibit": 6}:
             raise ValueError("QPP S6D requires six measured symbols per arm")
-        dots = dots.assign(reading="embedded", arm=dots.series, photon_flux_millions=dots.y)
-        folder = output / "qpp-figure-check"
+        dots = dots.assign(arm=dots.series, photon_flux_millions=dots.y)
         folder.mkdir(parents=True, exist_ok=True)
-        dots.to_csv(folder / "qpp-day21-dots.csv", index=False)
-        qpp["burden"] = {
-            "local_ipsi": dots.query("arm=='inhibit'").y.mean(),
-            "vehicle": dots.query("arm=='control'").y.mean(),
-        }
+        treated = dots.loc[dots.arm == "inhibit", "y"].to_numpy(float)
+        vehicle = dots.loc[dots.arm == "control", "y"].to_numpy(float)
+        if not np.isfinite(np.r_[treated, vehicle]).all() or min(treated) < 0 or min(vehicle) <= 0:
+            raise ValueError("Expected nonnegative finite flux and positive vehicle values")
+        qpp["burden"] = {"local_ipsi": treated.mean(), "vehicle": vehicle.mean()}
+        rng = np.random.default_rng(281126)
+        ratio_samples = rng.choice(treated, (40000, len(treated))).mean(axis=1) / rng.choice(
+            vehicle, (40000, len(vehicle))
+        ).mean(axis=1)
+        lo, hi = np.quantile(ratio_samples, [0.025, 0.975])
+        ranks = rankdata(np.r_[treated, vehicle])
+        subsets = np.asarray(list(combinations(range(len(ranks)), len(treated))))
+        centre = len(treated) * ranks.mean()
+        observed = ranks[: len(treated)].sum() - centre
+        null = ranks[subsets].sum(axis=1) - centre
+        pd.DataFrame(
+            [
+                dict(
+                    n_active=len(treated),
+                    n_vehicle=len(vehicle),
+                    mean_active=treated.mean(),
+                    mean_vehicle=vehicle.mean(),
+                    mean_ratio=treated.mean() / vehicle.mean(),
+                    ratio_low=lo,
+                    ratio_high=hi,
+                    rank_permutation_p=np.mean(abs(null) >= abs(observed) - 1e-10),
+                    assignments=len(subsets),
+                    bootstrap_draws=len(ratio_samples),
+                )
+            ]
+        ).to_csv(folder / "qpp-day21-summary.csv", index=False)
+        dots.to_csv(qpp_files[0], index=False)
+    else:
+        for result in qpp_files:
+            result.unlink(missing_ok=True)
     for panel, names in [("QPP-S6G", {"control", "inhibit"}), ("raphe-1O", {"DR", "MR", "mock"})]:
         curves = readings[(readings.panel == panel) & (readings.kind == "survival")]
         if curves.empty:
@@ -93,6 +141,10 @@ def optional_results(data, output):
         if panel == "QPP-S6G":
             qpp["survival"] = {"local_ipsi": stats["inhibit"][0], "vehicle": stats["control"][0]}
         else:
+            if not all(np.isfinite(rmst) for _, rmst in stats.values()):
+                raise ValueError(
+                    "For day-56 restricted means, record each raphe curve through day 56 or its final drop to zero."
+                )
             raphe = [
                 dict(
                     plotted_label=k,
@@ -104,8 +156,9 @@ def optional_results(data, output):
             ]
     if raphe:
         frame = pd.DataFrame(raphe).set_index("plotted_label")
-        frame.to_csv(output / "raphe-legend-sensitivity.csv")
+        frame.to_csv(raphe_file)
         return qpp, frame
+    raphe_file.unlink(missing_ok=True)
     return qpp, None
 
 

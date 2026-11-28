@@ -15,7 +15,7 @@
 Use Python 3.12. The commands below reproduce the core mouse analyses from the original numerical tables and draw Figures 1–4 and Extended Data Figure 10.
 
 ~~~sh
-git clone --depth 1 --branch paper-v1 https://github.com/xkoo115/glioma-neural-target-ranking.git
+git clone --depth 1 --branch paper-v1.1 https://github.com/xkoo115/glioma-neural-target-ranking.git
 cd glioma-neural-target-ranking
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -44,16 +44,16 @@ Downloads go into `work/inputs/`. Open `work/results/figures/Fig1.pdf` for the f
 | Experiment | Observed result |
 |---|---|
 | **Can the model find the leading input?** | Across striatal, motor-cortex and thalamic placements, the amended model ranked the measured leader **3rd, 1st and 5th**. The same-coordinate nearest rule ranked it **1st, 2nd and 8th**. These are held placements from one cell line used during method development. [Hsieh et al.](https://doi.org/10.1073/pnas.2417420121) |
-| **Does it know when two sources switch order?** | The model recovered **8/17** stringent reversals. Nearest recovered those eight and three more (**11/17**). Each comparison withholds both tested locations. [Paired analysis](analysis/portability_audit.py) |
-| **Which site has the better measured outcome?** | Given a choice of activating either cortical hemisphere, the model chose the opposite side and nearest chose the lesion side. Activation increased infiltration **40.11 percentage points more** on the opposite side, relative to each side’s own vehicle control. In a separate survival experiment only the opposite side and vehicle were measured, leaving the two-site survival comparison open. [Huang-Hobbs et al.](https://doi.org/10.1038/s41586-023-06267-2) |
+| **Does it know when two sources switch order?** | The model recovered **8/17** stringent reversals. Nearest recovered those eight and three more (**11/17**). Each comparison withholds both tested Hsieh fine profiles. All Sun coarse-label data, including motor-cortex grafts, remain in training. [Paired analysis](analysis/portability_audit.py) |
+| **Which site has the better measured outcome?** | Given a choice of activating either cortical hemisphere, the model chose the opposite side and nearest chose the lesion side. At postnatal day 30, the increase relative to the matched vehicle in the percentage of sampled sections with tumour cells in contralateral cortex was **40.11 percentage points greater** under opposite-side activation. In a separate survival experiment only the opposite side and vehicle were measured, leaving the two-site survival comparison open. [Huang-Hobbs et al.](https://doi.org/10.1038/s41586-023-06267-2) |
 
 ## Reproduce a specific experiment
 
 | Analysis | Inputs and entry point |
 |---|---|
-| **Two brainstem targets** | The PPN/LDT tracer model and the location lookup both identified the lower-proliferation activation site in pontine and thalamic grafts from one donor. The original workbook measures EdU at 24 hours. [Specialist model](analysis/specialist.py) · [Drexler et al.](https://doi.org/10.1016/j.cell.2025.05.031) |
+| **Two brainstem targets** | The PPN/LDT tracer model and the location lookup both identified the lower-proliferation activation site in pontine and thalamic grafts from one donor. The original workbook measures EdU at 24 hours. The nominated and lookup sites averaged 16.27% EdU across placements, versus 24.58% for always activating PPN, 24.31% for always activating LDT and 15.58% for mock. The workbook has one fewer pontine mock and one fewer thalamic LDT observation than the published captions. [Specialist model](analysis/specialist.py) · [Drexler et al.](https://doi.org/10.1016/j.cell.2025.05.031) |
 | **Human MRI · Figure 6** | Obtain the OpenNeuro and UPenn preoperative masks as described in the catalogue. After the tracing fit, run `python run.py fetch templates`, `python run.py human` and `python run.py figures 6`. The separate human model measures nomination stability in **137 patients**. These cases have no linked antitumour stimulation outcomes. [MRI processing](analysis/human_mri.py) · [Data catalogue](DATASETS.md) |
-| **Plot-derived outcomes · Figure 5** | Panels 5c,d require local readings of the published QPP and raphe figures. Use the calibration and series names below, then rerun `outcomes` and `figures 5`. The raphe plot legend and caption specify different groups. [Local digitizer](analysis/chart_readings.py) |
+| **Plot-derived outcomes · Figure 5** | Panels 5c,d require local readings of the published QPP and raphe figures. At the tested QPP site, treated day-21 BLI was 0.489 times the vehicle mean, with estimated survival medians of about 37 versus 28 days in a separate cohort. The model and nearest rule both nominated that site. The other side was untested. Use the calibration and series names below, then rerun `outcomes` and `figures 5`. The raphe plot legend and caption specify different groups. [Local digitizer](analysis/chart_readings.py) |
 | **Functional and ancillary analyses** | `python run.py fetch functional` retrieves the templates and transforms for functional processing. `python run.py fetch supplement` followed by `python run.py secondary` processes clinical volume pairs, olfactory bulb volumes and donor organoid outcomes. [Functional processing](analysis/functional.py) · [Patient-level comparisons](analysis/functional_gain.py) · [All study-specific scripts](DATASETS.md) |
 
 <details>
@@ -65,6 +65,10 @@ The `sources` command lists dataset links. `python run.py figures zh` draws the 
 
 </details>
 
+Figures 1–6 and Extended Data Figures 9 and 10 can be drawn with the public figure command. Extended Data Figures 1–8 have study-specific inputs and scripts in the catalogue. The historical heatmap-supervised analyses in ED1, ED3 and ED8 and the held-pair construction behind ED5 have additional processing steps outside the core runner.
+
+The native PDX contrasts, exact tests and workbook-versus-caption count checks are saved under `work/results/specialist/`. With local S6D readings, the QPP ratio, conditional bootstrap interval and exact rank test are saved in `work/results/challenge/qpp-figure-check/qpp-day21-summary.csv`.
+
 ## Data and citation
 
-The [catalogue](DATASETS.md) pairs each of the **25 public resources** with its original publication, dataset address and processing script. Cite the originating datasets and papers for the analyses you reuse. The `paper-v1` tag identifies the code snapshot for the manuscript.
+The [catalogue](DATASETS.md) pairs each of the **25 public resources** with its original publication, dataset address and processing script. Cite the originating datasets and papers for the analyses you reuse. The `paper-v1.1` tag identifies the code snapshot for the manuscript.

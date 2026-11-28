@@ -9,11 +9,11 @@ import json
 def therapy():
     f = canvas(
         "When the two policies select different sites",
-        "Ordinary cortical activation  ·  two independent disease models within the Huang-Hobbs study  ·  original numerical workbooks",
+        "Cortical activation  ·  two disease models in the Huang-Hobbs study  ·  original numerical workbooks",
         6.2,
     )
     a = ax(f, [0.105, 0.600, 0.351, 0.179])
-    tag(a, "a", "Both cortical sites were tested", 1.38)
+    tag(a, "a", "Contralateral cortex at P30", 1.38)
     d = csv("challenge/huang-invasion-points.csv")
     groups = [
         ("ipsi", "vehicle"),
@@ -40,7 +40,7 @@ def therapy():
         xticklabels=["Vehicle", "Activate", "Vehicle", "Activate"],
         xlim=(-0.45, 3.8),
         ylim=(-3, 104),
-        ylabel="Infiltration (%)",
+        ylabel="Tumour-positive sections (%)",
     )
     a.tick_params(axis="x", labelsize=6.3)
     clean(a)
@@ -65,7 +65,7 @@ def therapy():
         fontsize=6.7,
     )
     a = ax(f, [0.635, 0.614, 0.324, 0.164])
-    tag(a, "b", "Excess infiltration at each site", 1.43)
+    tag(a, "b", "Effect by activation site", 1.43)
     e = csv("challenge/huang-invasion-contrasts.csv")
     for i, r in e.iterrows():
         c = [BLUE, TEAL, AMBER][i]
@@ -82,7 +82,12 @@ def therapy():
     )
     clean(a, "x")
     f.text(
-        0.571, 0.526, "Greater spread under the AI choice", color=AMBER, fontsize=7.2, weight="bold"
+        0.571,
+        0.526,
+        "More positive sections under the model choice",
+        color=AMBER,
+        fontsize=6.7,
+        weight="bold",
     )
     f.add_artist(
         Line2D([0.037, 0.966], [0.514, 0.514], color=GRID, lw=0.75, transform=f.transFigure)
@@ -91,6 +96,7 @@ def therapy():
     tag(a, "c", "One active survival arm was observed", 1.13)
     d = csv("challenge/huang-survival-km.csv")
     events = csv("challenge/huang-survival-events.csv")
+    horizon = max(150, int(events.days.max())) + 3
     for k, co, lab in [("CNO", TEAL, "Contra activation"), ("Saline", SLATE, "Vehicle")]:
         t = d[d.arm == k]
         a.step(np.r_[0, t.day], np.r_[1, t.survival], where="post", lw=1.8, color=co, label=lab)
@@ -98,7 +104,7 @@ def therapy():
         a.scatter(u.day, u.survival, marker="+", c=co, s=25, linewidth=0.9)
     a.axhline(0.5, lw=0.6, color=MUTED, ls=":")
     a.set(
-        xlim=(0, 151),
+        xlim=(0, horizon),
         ylim=(-0.03, 1.04),
         yticks=[0, 0.5, 1],
         xticks=[0, 30, 60, 90, 120, 150],
@@ -118,7 +124,9 @@ def therapy():
         )
         for tm in [0, 30, 60, 90, 120, 150]:
             v = sum((events.arm == k) & (events.days >= tm))
-            f.text(0.103 + 0.354 * tm / 151, 0.082 - row * 0.024, str(v), fontsize=6, ha="center")
+            f.text(
+                0.103 + 0.354 * tm / horizon, 0.082 - row * 0.024, str(v), fontsize=6, ha="center"
+            )
     a = ax(f, [0.650, 0.215, 0.301, 0.200])
     tag(a, "d", "What survival can decide", 1.24)
     h = csv("challenge/huang-restricted-survival.csv").query("tau==90").iloc[0]
@@ -156,7 +164,7 @@ def therapy():
 def comparisons():
     f = canvas(
         "What a matched programme can establish",
-        "Same-donor target reversal, a shared tumour-control hit and a disputed two-site survival comparison",
+        "One-donor acute target reversal, one observed suppression programme and a disputed survival comparison",
         5.95,
     )
     a = ax(f, [0.088, 0.551, 0.403, 0.223])
@@ -231,7 +239,7 @@ def comparisons():
     f.text(
         0.574,
         0.486,
-        "Green cells identify the observed lower acute response.",
+        "Green cells mark the lower observed 24-h EdU mean.",
         fontsize=6.0,
         color=SLATE,
     )
@@ -239,8 +247,8 @@ def comparisons():
         Line2D([0.032, 0.969], [0.447, 0.447], lw=0.7, color=GRID, transform=f.transFigure)
     )
     a = ax(f, [0.102, 0.129, 0.321, 0.223])
-    tag(a, "c", "Motor-cortex inhibition", 1.23)
-    q = csv("challenge/qpp-figure-check/qpp-day21-dots.csv").query("reading=='embedded'")
+    tag(a, "c", "Motor-cortex suppression", 1.23)
+    q = csv("challenge/qpp-figure-check/qpp-day21-dots.csv")
     for i, (k, c) in enumerate([("control", SLATE), ("inhibit", TEAL)]):
         v = q[q.arm == k].photon_flux_millions.to_numpy()
         a.scatter(
@@ -252,7 +260,7 @@ def comparisons():
         xticklabels=["Vehicle", "Ipsi inhibition"],
         xlim=(-0.45, 1.45),
         ylim=(0, 83),
-        ylabel="Day-21 BLI (millions)",
+        ylabel="Day-21 photon flux (10⁶)",
     )
     clean(a)
     f.text(
@@ -442,6 +450,53 @@ def patient():
     finish(f, "Fig6")
 
 
+def cortical_source():
+    """Extended Data 9 reuses the individual observations in Figure 4."""
+    f = canvas(
+        "Native cortical intervention records",
+        "Contralateral cortical infiltration in IUE mice and survival in a separate RCAS cohort",
+        3.82,
+    )
+    a = ax(f, [0.105, 0.255, 0.325, 0.432])
+    tag(a, "a", "IUE tumour-positive sections", 1.14)
+    d = csv("challenge/huang-invasion-points.csv")
+    for x, side in enumerate(["ipsi", "contra"]):
+        for j, (arm, color) in enumerate([("vehicle", SLATE), ("activation", AMBER)]):
+            values = d[(d.side == side) & (d.arm == arm)].infiltration.to_numpy()
+            pos = 3 * x + j
+            a.scatter(
+                pos + np.linspace(-0.13, 0.13, len(values)),
+                values,
+                color=color,
+                s=14,
+                label=arm.capitalize() if x == 0 else None,
+                zorder=3,
+            )
+            a.hlines(values.mean(), pos - 0.25, pos + 0.25, color=color, lw=1.3)
+    a.set(
+        xticks=[0.5, 3.5],
+        xticklabels=["Ipsilateral", "Contralateral"],
+        ylim=(-4, 106),
+        xlabel="Site of cortical activation",
+        ylabel="Positive sections (%)",
+    )
+    a.legend(loc="upper left", frameon=False, fontsize=5.8)
+    clean(a)
+    a = ax(f, [0.610, 0.255, 0.324, 0.432])
+    tag(a, "b", "RCAS survival", 1.14)
+    steps = csv("challenge/huang-survival-km.csv")
+    for arm, col, lab in [("CNO", AMBER, "Contra activation"), ("Saline", SLATE, "Vehicle")]:
+        s = steps[steps.arm == arm]
+        a.step(np.r_[0, s.day], np.r_[100, 100 * s.survival], where="post", color=col, label=lab)
+        cens = s[s.censored > 0]
+        a.scatter(cens.day, 100 * cens.survival, marker="|", color=col, s=32)
+    a.axhline(50, color=MUTED, lw=0.7, ls=":")
+    a.set(xlim=(0, steps.day.max() + 3), ylim=(-3, 105), xlabel="Days", ylabel="Survival (%)")
+    a.legend(loc="upper right", frameon=False, fontsize=5.8)
+    clean(a)
+    finish(f, "ED9")
+
+
 def extra():
     f = canvas(
         "External data resolve different experimental questions",
@@ -487,7 +542,7 @@ def extra():
         a.step(np.r_[0, g.day], np.r_[1, g.survival], where="post", label=name, lw=1.5, color=co)
     a.legend(frameon=False, fontsize=6, loc="lower left")
     a.set(
-        xlim=(0, 36),
+        xlim=(0, s.day.max() + 2),
         ylim=(-0.02, 1.04),
         yticks=[0, 0.5, 1],
         ylabel="Survival probability",

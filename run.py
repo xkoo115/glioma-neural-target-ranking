@@ -21,7 +21,7 @@ def main():
         "group", choices=["core", "outcome", "templates", "supplement", "functional", "all-small"]
     )
     fg = sub.add_parser("figures")
-    fg.add_argument("items", nargs="*", metavar="FIGURE", help="1–6, ED10, or zh")
+    fg.add_argument("items", nargs="*", metavar="FIGURE", help="1–6, ED9, ED10, or zh")
     args = parser.parse_args()
     for flag, key in [(args.data, "NEURAL_TARGET_DATA"), (args.work, "NEURAL_TARGET_WORK")]:
         if flag is not None:
@@ -81,7 +81,7 @@ def main():
         from resolution import Atlas
 
         requested = args.items or ["1", "2", "3", "4", "ED10"]
-        if any(k not in {"1", "2", "3", "4", "5", "6", "ED10", "zh"} for k in requested):
+        if any(k not in {"1", "2", "3", "4", "5", "6", "ED9", "ED10", "zh"} for k in requested):
             parser.error("Unknown figure selector")
         if any(k in requested for k in ["1", "2", "zh"]):
             geometry.mesh(Atlas())
@@ -103,6 +103,7 @@ def main():
                 "4": outcome.therapy,
                 "5": outcome.comparisons,
                 "6": outcome.patient,
+                "ED9": outcome.cortical_source,
                 "ED10": outcome.extra,
                 "zh": lambda: target.framework(True),
             }[k]
