@@ -16,6 +16,18 @@ WORK = (
 TRACING = WORK / "tracing"
 
 
+def projection_workbook(directory):
+    """Select the numerical Allen projection matrix even on a volume with Finder sidecars."""
+    directory = Path(directory)
+    standard = directory / "Oh-41586_2014_BFnature13186_MOESM71_ESM.xlsx"
+    if standard.is_file():
+        return standard
+    matches = sorted(p for p in directory.glob("*71_ESM.xlsx") if p.is_file() and not p.name.startswith((".", "~$")))
+    if len(matches) != 1:
+        raise ValueError("Expected one public Oh MOESM71 projection workbook in " + str(directory))
+    return matches[0]
+
+
 def sha256(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()

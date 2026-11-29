@@ -6,7 +6,7 @@ import warnings
 from functools import lru_cache
 import numpy as np
 import pandas as pd
-from paths import DATA as S
+from paths import DATA as S, projection_workbook
 
 FEATURES = [
     "direct",
@@ -40,7 +40,7 @@ class Connectome:
         for node in nodes:
             for kid in node["children"]:
                 self.paths[kid["acronym"]] = self.paths.get(node["acronym"], []) + [node["acronym"]]
-        table = next(S.glob("*71_ESM.xlsx"))
+        table = projection_workbook(S)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", UserWarning)
             a, b = [pd.read_excel(table, sheet_name=k, index_col=0) for k in ["W_ipsi", "W_contra"]]

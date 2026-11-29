@@ -15,7 +15,7 @@
 Use Python 3.12. The commands below reproduce the core mouse analyses from the original numerical tables and draw Figures 1–4 and Extended Data Figure 10.
 
 ~~~sh
-git clone --depth 1 --branch paper-v1.2 https://github.com/xkoo115/glioma-neural-target-ranking.git
+git clone --depth 1 --branch paper-v1.2.1 https://github.com/xkoo115/glioma-neural-target-ranking.git
 cd glioma-neural-target-ranking
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -87,4 +87,4 @@ The native PDX contrasts, exact tests and workbook-versus-caption count checks a
 
 ## Data and citation
 
-The [catalogue](DATASETS.md) pairs each of the **25 public resources** with its original publication, dataset address and processing script. Cite the originating datasets and papers for the analyses you reuse. The `paper-v1.2` tag identifies the code snapshot for the manuscript.
+The [catalogue](DATASETS.md) pairs each of the **25 public resources** with its original publication, dataset address and processing script. Cite the originating datasets and papers for the analyses you reuse. The `paper-v1.2.1` tag identifies the code snapshot for the manuscript.

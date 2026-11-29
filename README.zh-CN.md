@@ -15,7 +15,7 @@
 使用 Python 3.12。下面的命令从作者公开的原始数表重跑小鼠核心实验，生成正文图 1–4 和扩展图 10。
 
 ~~~sh
-git clone --depth 1 --branch paper-v1.2 https://github.com/xkoo115/glioma-neural-target-ranking.git
+git clone --depth 1 --branch paper-v1.2.1 https://github.com/xkoo115/glioma-neural-target-ranking.git
 cd glioma-neural-target-ranking
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -87,4 +87,4 @@ PDX 两个实测位点的差值、精确检验和图注人数核对结果保存�
 
 ## 数据与引用
 
-[数据与代码目录](DATASETS.md) 将 **25 项公开资源**逐一对应到原始论文、数据入口和处理脚本。复用实验时，请引用相应的原始数据集和论文。`paper-v1.2` 标签标识本文使用的公开代码版本。
+[数据与代码目录](DATASETS.md) 将 **25 项公开资源**逐一对应到原始论文、数据入口和处理脚本。复用实验时，请引用相应的原始数据集和论文。`paper-v1.2.1` 标签标识本文使用的公开代码版本。

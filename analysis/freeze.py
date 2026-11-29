@@ -5,6 +5,7 @@ import datetime, hashlib, itertools, json
 import numpy as np
 import pandas as pd
 from resolution import *
+from paths import projection_workbook
 
 OUT = ROOT / "model"
 D = TRACING
@@ -150,7 +151,7 @@ def build():
         CODE / "connectome.py",
         DATA / "annotation-100.nrrd",
         DATA / "ontology.json",
-        next(DATA.glob("*71_ESM.xlsx")),
+        projection_workbook(DATA),
         D / "sun-host-binding.csv",
         D / "sun-author-counts.csv",
         D / "hsieh-source-table.csv",
