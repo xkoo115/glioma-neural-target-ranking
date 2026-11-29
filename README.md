@@ -15,7 +15,7 @@
 Use Python 3.12. The commands below reproduce the core mouse analyses from the original numerical tables and draw Figures 1–4 and Extended Data Figure 10.
 
 ~~~sh
-git clone --depth 1 --branch paper-v1.1 https://github.com/xkoo115/glioma-neural-target-ranking.git
+git clone --depth 1 --branch paper-v1.2 https://github.com/xkoo115/glioma-neural-target-ranking.git
 cd glioma-neural-target-ranking
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -39,6 +39,22 @@ Downloads go into `work/inputs/`. Open `work/results/figures/Fig1.pdf` for the f
 
 `python run.py reproduce` runs these three stages in order. For a stepwise replay, run `python run.py fit`, `python run.py nominate` and `python run.py outcomes` with the same working directory.
 
+## Equal-budget review
+
+The primary comparison gives each method three candidates. Refer a profile when the first choices differ or fewer than two of the first three overlap. Unflagged profiles use one slot and flagged profiles use three. The combined packet retains both first choices. [Locked rules](config/shortlist-review.json) · [Paired evaluation](analysis/review_budget.py)
+
+~~~sh
+python run.py fetch shortlist
+python run.py shortlist issue
+python run.py shortlist evaluate
+python run.py figures S1
+python run.py key-audit
+~~~
+
+Run `fit` first. The two shortlist commands write the baseline calls and then join the original tracing measurements. In `work/results/review-budget/`, `decisions.csv` lists referrals, `adjudication.csv` gives every profile and `paired-summary.csv` gives candidate costs and coverage. The key audit reads public archive inventories and native intervention labels.
+
+At three slots both methods covered the same two of three LN229 placements. Referring the striatal and motor placements used seven slots in total and both missed the thalamic leader. Both recovered the leading ipsilateral source in three external prefrontal donors. With the overlap with the graft removed, only the model recovered the cortical source in a separate striatal graft group, while only proximity recovered the contralateral motor source in all three prefrontal donors. These are measurements of anatomical input. [Yang et al.](https://doi.org/10.1016/j.ccell.2025.07.024) · [Tetzlaff et al.](https://doi.org/10.1016/j.cell.2024.11.002)
+
 ## What the experiments show
 
 | Experiment | Observed result |
@@ -61,7 +77,7 @@ Downloads go into `work/inputs/`. Open `work/results/figures/Fig1.pdf` for the f
 
 Save local readings as `work/inputs/chart-readings.csv` with columns `panel, series, kind, x, y`. For `QPP-S6D`, record BLI points (`kind=points`) in millions using series `control` and `inhibit`. For `QPP-S6G` and `raphe-1O`, record time in days and survival probability on a 0–1 scale (`kind=survival`), including the initial point and the start of each plateau. QPP uses `control/inhibit`. Raphe uses the plotted `DR/MR/mock` labels.
 
-The `sources` command lists dataset links. `python run.py figures zh` draws the Chinese framework with an installed CJK font. The historical action-sign sensitivity is available in [native_action_sign.py](analysis/native_action_sign.py). The [manifest](config/public-sources.json) supplies original provider URLs and checksums for 34 downloadable files across the analyses.
+The `sources` command lists dataset links. `python run.py figures zh` draws the Chinese framework with an installed CJK font. The historical action-sign sensitivity is available in [native_action_sign.py](analysis/native_action_sign.py). The [manifest](config/public-sources.json) supplies original provider URLs and checksums for 36 downloadable files across the analyses.
 
 </details>
 
@@ -71,4 +87,4 @@ The native PDX contrasts, exact tests and workbook-versus-caption count checks a
 
 ## Data and citation
 
-The [catalogue](DATASETS.md) pairs each of the **25 public resources** with its original publication, dataset address and processing script. Cite the originating datasets and papers for the analyses you reuse. The `paper-v1.1` tag identifies the code snapshot for the manuscript.
+The [catalogue](DATASETS.md) pairs each of the **25 public resources** with its original publication, dataset address and processing script. Cite the originating datasets and papers for the analyses you reuse. The `paper-v1.2` tag identifies the code snapshot for the manuscript.

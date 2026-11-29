@@ -61,7 +61,10 @@
       "analysis/native_rank.py",
       "analysis/diagnose.py",
       "analysis/evaluate.py",
-      "analysis/ordinal.py"
+      "analysis/ordinal.py",
+      "analysis/review_budget.py",
+      "analysis/review_summary.py",
+      "analysis/review_figure.py"
     ],
     "downloads": [
       {
@@ -270,7 +273,8 @@
     "used_for": "Fig. 5d, ED8; Fig. 1O legend-only curve reading. The caption assigns different group identities.",
     "processing": [
       "analysis/chart_readings.py",
-      "analysis/outcomes.py"
+      "analysis/outcomes.py",
+      "analysis/site_keys.py"
     ],
     "additional_addresses": [
       "https://doi.org/10.64898/2025.12.10.693579"
@@ -283,9 +287,13 @@
       "10.1016/j.cell.2024.11.002"
     ],
     "dataset": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867424012765-mmc1.xlsx",
-    "used_for": "ED10a; workbook sheet Portion_contralateral_Fig5.",
+    "used_for": "ED10a; workbook sheet Portion_contralateral_Fig5. Supplementary Fig. S1 uses the original published source profiles.",
     "processing": [
-      "analysis/outcomes.py"
+      "analysis/outcomes.py",
+      "analysis/review_budget.py",
+      "analysis/review_summary.py",
+      "analysis/review_figure.py",
+      "analysis/review_readouts.py"
     ],
     "downloads": [
       {
@@ -296,6 +304,16 @@
         "sha256": "6e97f36ef996a4d68458cbc3227a86b7884b7c98dc4a96423320baf83ad2c150",
         "groups": [
           "outcome"
+        ]
+      },
+      {
+        "filename": "tetz-article.pdf",
+        "urls": [
+          "https://freidok.uni-freiburg.de/files/264096/6WUawADDsSB5WTc5/Characterizing+and+targeting+glioblastoma+neuron-tumor+networks.pdf"
+        ],
+        "sha256": "44fc82e14a63764735de9629faea2dcbe0a1bccf47c7cde3bc3bdbf1666a4f6c",
+        "groups": [
+          "shortlist"
         ]
       }
     ]
@@ -527,10 +545,14 @@
       "10.1016/j.ccell.2025.07.024"
     ],
     "dataset": "https://ars.els-cdn.com/content/image/1-s2.0-S1535610825003307-mmc1.pdf",
-    "used_for": "ED1,2; supplementary figures S9/S10, grouped BLI and survival from the original vector plots.",
+    "used_for": "ED1,2; supplementary figures S9/S10, grouped BLI and survival from the original vector plots. Supplementary Fig. S1 uses the original published source profiles.",
     "processing": [
       "analysis/yang_figure.py",
-      "analysis/chart_readings.py"
+      "analysis/chart_readings.py",
+      "analysis/review_budget.py",
+      "analysis/review_summary.py",
+      "analysis/review_figure.py",
+      "analysis/review_readouts.py"
     ],
     "downloads": [
       {
@@ -540,7 +562,18 @@
         ],
         "sha256": "1a7cea476547913d0489c75a923a149a7aa84337e08cea894c252dc29f0aad52",
         "groups": [
-          "supplement"
+          "supplement",
+          "shortlist"
+        ]
+      },
+      {
+        "filename": "yang-fig1.jpg",
+        "urls": [
+          "https://ars.els-cdn.com/content/image/1-s2.0-S1535610825003307-gr1_lrg.jpg"
+        ],
+        "sha256": "a2f8b288dfb9b62cc5cc90d1e7fd86813b3da43bf90289156bf05c32fddaede2",
+        "groups": [
+          "shortlist"
         ]
       }
     ],

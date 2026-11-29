@@ -15,7 +15,7 @@
 使用 Python 3.12。下面的命令从作者公开的原始数表重跑小鼠核心实验，生成正文图 1–4 和扩展图 10。
 
 ~~~sh
-git clone --depth 1 --branch paper-v1.1 https://github.com/xkoo115/glioma-neural-target-ranking.git
+git clone --depth 1 --branch paper-v1.2 https://github.com/xkoo115/glioma-neural-target-ranking.git
 cd glioma-neural-target-ranking
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -47,6 +47,22 @@ python run.py figures 1 2 3 4 ED10
 | **能否判断两个来源何时换序？** | 同时留出被比较的两份 Hsieh 细区谱后，模型恢复了 **8/17** 个严格换序。最近规则也恢复了这 8 个，另外还恢复了 3 个，共 **11/17**。训练仍保留全部 Sun 粗区数据，包括运动皮层植入位置。[逐对评估](analysis/portability_audit.py) |
 | **真实疗效支持哪个位点？** | 在必须选择一侧皮层激活的实验中，模型选对侧，最近规则选病灶同侧。两种程序都在出生后第 30 天检查病灶对侧皮层。相对于各自溶媒，对侧激活组的肿瘤阳性切片比例增幅多了 **40.11 个百分点**。另一项生存实验只比较了对侧激活和溶媒，两种位点对生存的差异仍待检验。[Huang-Hobbs 等](https://doi.org/10.1038/s41586-023-06267-2) |
 
+## 同等名额下的复核
+
+主分析固定每种方法提名三个候选。首选不同，或前三名重合不足两个时触发复核。触发的来源谱展示三个名额，其余展示一个。联合名单保留两种方法的首选。[冻结规则](config/shortlist-review.json) · [配对计算](analysis/review_budget.py)
+
+~~~sh
+python run.py fetch shortlist
+python run.py shortlist issue
+python run.py shortlist evaluate
+python run.py figures S1
+python run.py key-audit
+~~~
+
+先执行 `fit`。两条 shortlist 命令分别生成基线名单和核对实测来源。输出目录 `work/results/review-budget/` 中，`decisions.csv` 记录首选、重合数和转人工标记，`adjudication.csv` 列出每个来源谱的命中和不确定性，`paired-summary.csv` 汇总同预算下的比较。分组核查命令读取公开档案清单及工作簿的治疗臂标签。
+
+固定三个名额，两种方法都命中 LN229 的纹状体和运动皮层，均漏掉丘脑。按复核规则共展示七个候选，丘脑仍漏选。三个外部前额叶供体的同侧首位来源两者都命中。排除病灶本区后，另一组纹状体移植的皮层来源只有 AI 命中，三个前额叶供体的对侧运动来源只有最近规则命中。这些结果测量的是神经输入。[Yang 等](https://doi.org/10.1016/j.ccell.2025.07.024) · [Tetzlaff 等](https://doi.org/10.1016/j.cell.2024.11.002)
+
 ## 按实验复现
 
 | 实验 | 输入与入口 |
@@ -61,7 +77,7 @@ python run.py figures 1 2 3 4 ED10
 
 将数字化结果保存为 `work/inputs/chart-readings.csv`，列名为 `panel, series, kind, x, y`。`QPP-S6D` 使用 `kind=points`，分组为 `control` 和 `inhibit`，BLI 纵轴单位为百万。`QPP-S6G` 和 `raphe-1O` 使用 `kind=survival`，横轴为天，纵轴为 0–1 生存概率，记录起点及每段平台的起点。QPP 使用 `control/inhibit`，中缝核按图例使用 `DR/MR/mock`。
 
-`sources` 子命令可列出数据地址。安装中文字体后，`python run.py figures zh` 可绘制中文框架图。历史干预方向敏感性分析见 [native_action_sign.py](analysis/native_action_sign.py)。[机器可读的清单](config/public-sources.json) 提供 34 个可下载文件的原始地址和校验值。
+`sources` 子命令可列出数据地址。安装中文字体后，`python run.py figures zh` 可绘制中文框架图。历史干预方向敏感性分析见 [native_action_sign.py](analysis/native_action_sign.py)。[机器可读的清单](config/public-sources.json) 提供 36 个可下载文件的原始地址和校验值。
 
 </details>
 
@@ -71,4 +87,4 @@ PDX 两个实测位点的差值、精确检验和图注人数核对结果保存�
 
 ## 数据与引用
 
-[数据与代码目录](DATASETS.md) 将 **25 项公开资源**逐一对应到原始论文、数据入口和处理脚本。复用实验时，请引用相应的原始数据集和论文。`paper-v1.1` 标签标识本文使用的公开代码版本。
+[数据与代码目录](DATASETS.md) 将 **25 项公开资源**逐一对应到原始论文、数据入口和处理脚本。复用实验时，请引用相应的原始数据集和论文。`paper-v1.2` 标签标识本文使用的公开代码版本。

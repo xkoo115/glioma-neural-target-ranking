@@ -10,20 +10,51 @@ import sys
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--data", type=Path, help="directory for public inputs downloaded from the providers"
+        "--data",
+        type=Path,
+        help="directory for public inputs downloaded from the providers",
     )
-    parser.add_argument("--work", type=Path, help="directory for all intermediate and output files")
+    parser.add_argument(
+        "--work", type=Path, help="directory for all intermediate and output files"
+    )
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ["sources", "fit", "nominate", "outcomes", "human", "secondary", "reproduce"]:
+    for name in [
+        "sources",
+        "fit",
+        "nominate",
+        "outcomes",
+        "human",
+        "secondary",
+        "reproduce",
+        "key-audit",
+    ]:
         sub.add_parser(name)
+    shortlist = sub.add_parser(
+        "shortlist", help="Lock candidate lists or evaluate measured source coverage"
+    )
+    shortlist.add_argument("phase", choices=["issue", "evaluate"])
     ft = sub.add_parser("fetch")
     ft.add_argument(
-        "group", choices=["core", "outcome", "templates", "supplement", "functional", "all-small"]
+        "group",
+        choices=[
+            "core",
+            "outcome",
+            "templates",
+            "supplement",
+            "functional",
+            "shortlist",
+            "all-small",
+        ],
     )
     fg = sub.add_parser("figures")
-    fg.add_argument("items", nargs="*", metavar="FIGURE", help="1–6, ED9, ED10, or zh")
+    fg.add_argument(
+        "items", nargs="*", metavar="FIGURE", help="1–6, ED9, ED10, S1, or zh"
+    )
     args = parser.parse_args()
-    for flag, key in [(args.data, "NEURAL_TARGET_DATA"), (args.work, "NEURAL_TARGET_WORK")]:
+    for flag, key in [
+        (args.data, "NEURAL_TARGET_DATA"),
+        (args.work, "NEURAL_TARGET_WORK"),
+    ]:
         if flag is not None:
             os.environ[key] = str(flag.expanduser().resolve())
     package = Path(__file__).resolve().parent
@@ -40,6 +71,16 @@ def main():
         fetch(args.group)
         return
     WORK.mkdir(exist_ok=True, parents=True)
+    if args.command == "key-audit":
+        from site_keys import main as audit_keys
+
+        audit_keys()
+        return
+    if args.command == "shortlist":
+        from review_budget import issue, evaluate as evaluate_lists
+
+        (issue if args.phase == "issue" else evaluate_lists)()
+        return
     if args.command in {"fit", "reproduce"}:
         import native_rank, diagnose, freeze, evaluate, ordinal, portability_audit
 
@@ -80,8 +121,13 @@ def main():
         import display_inputs as geometry
         from resolution import Atlas
 
+        from review_figure import external_plate
+
         requested = args.items or ["1", "2", "3", "4", "ED10"]
-        if any(k not in {"1", "2", "3", "4", "5", "6", "ED9", "ED10", "zh"} for k in requested):
+        if any(
+            k not in {"1", "2", "3", "4", "5", "6", "ED9", "ED10", "S1", "zh"}
+            for k in requested
+        ):
             parser.error("Unknown figure selector")
         if any(k in requested for k in ["1", "2", "zh"]):
             geometry.mesh(Atlas())
@@ -89,9 +135,9 @@ def main():
             geometry.mri()
         for k in requested:
             if k == "5":
-                status = json.loads((WORK / "challenge/endpoint-check.json").read_text())[
-                    "optional_chart_panels"
-                ]
+                status = json.loads(
+                    (WORK / "challenge/endpoint-check.json").read_text()
+                )["optional_chart_panels"]
                 if "burden" not in status["QPP"] or not status["raphe"]:
                     raise ValueError(
                         "Fig. 5c,d requires locally digitized QPP S6D and raphe 1O. See DATASETS.md."
@@ -105,6 +151,7 @@ def main():
                 "6": outcome.patient,
                 "ED9": outcome.cortical_source,
                 "ED10": outcome.extra,
+                "S1": external_plate,
                 "zh": lambda: target.framework(True),
             }[k]
             action()

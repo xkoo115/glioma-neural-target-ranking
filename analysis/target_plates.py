@@ -345,7 +345,7 @@ def diagnosis():
 def switches():
     f = canvas(
         "Anatomical transfer under matched nomination budgets",
-        "Both fine profiles are withheld together. Broad training data are retained. Each row compares sources in one LN229 line.",
+        "Reversals withhold both fine profiles. Shortlists withhold one. All three placements share the LN229 line.",
         5.7,
     )
     g = csv("results/strict-joint-methods.csv")
@@ -445,6 +445,9 @@ def switches():
     a.tick_params(length=0, labelsize=6.0)
     a.spines[["left", "bottom"]].set_visible(False)
     f.text(0.647, 0.044, "Shared pairs from one experimental line.", fontsize=6.2, color=SLATE)
+    from review_figure import add_budget_panel
+
+    add_budget_panel(f)
     finish(f, "Fig3")
 
 

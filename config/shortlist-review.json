@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "baseline_code": "12cd3e4993dd74f71a4590565c8e46713c4b514d",
+  "primary_k": 3,
+  "secondary_k": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "referral": {
+    "different_first": true,
+    "minimum_shared_top3": 2
+  },
+  "automatic_budget": 1,
+  "review_budget": 3,
+  "review_packet": "Keep each policy's first choice, starting with anatomy, then fill by minimum worst rank, rank sum, anatomy rank and candidate ID.",
+  "primary_label": "Highest measured neuronal input within the reported, jointly scorable menu.",
+  "label_interval": "Any published-bound-compatible maximum can be true. A guaranteed hit contains every possible maximum; a guaranteed miss contains none.",
+  "tie_break": "Use the frozen policy_order for ordinal and nearest. Conditional midpoint hits count any tied maximum and report ambiguity separately.",
+  "scopes": [
+    "all",
+    "nonlocal"
+  ],
+  "data_roles": {
+    "Hsieh": "existing, observed during model development; hold the fine location out of the ordinal fit",
+    "Sun-only sensitivity": "all Hsieh fine labels omitted from ordinal weights; Hsieh performance was known during method-family development",
+    "Yang": "external to numerical fit; previously known paper; named ipsilateral profiles are primary among transfer panels",
+    "Tetzlaff": "external to numerical fit; regional source fractions are separate from hemisphere and neuron-load assays; never count a saturated three-candidate menu as a primary test",
+    "new_external": "Use published intact native cohort with traceable baseline, mapped source menu, independent experimental unit and explicit rank reference. Keep all eligible units."
+  },
+  "outcome_primary": "Within one indication, compatible active neural programmes with different frozen AI and anatomical choices, a verified pretreatment input and link to both sites' native whole-tumour burden at the same window or survival. Control-only, molecular, acute proliferation and functional endpoints remain separate.",
+  "outcome_clock": "For repeated burden endpoints use the latest common source-defined time before differential attrition; retain all overlap clocks as secondary. For survival use the same origin and estimate through shared supported follow-up. Record uncertainty in site, duration, donor, actual unit and cointerventions."
+}

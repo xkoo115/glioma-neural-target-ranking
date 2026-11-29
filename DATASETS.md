@@ -30,6 +30,14 @@ Use the primary data provider to obtain each input. Each row links the publicati
 | Human organoid microenvironment perturbation · Ge et al. | [Provider](https://pmc-oa-opendata.s3.amazonaws.com/PMC12950190.1/NIHMS2142942-supplement-2.xlsx) | [10.1016/j.celrep.2025.116848](https://doi.org/10.1016/j.celrep.2025.116848) | [organoid](analysis/organoid.py) |
 | GABAergic circuits in GL261 · Scalera et al. (preprint) | [Provider](https://doi.org/10.64898/2026.08.26.747200) | [10.64898/2026.08.26.747200](https://doi.org/10.64898/2026.08.26.747200) | [chart_readings](analysis/chart_readings.py) |
 
+## Frozen shortlists and public group keys
+
+Hsieh supplementary Table S1 supplies printed numerical readings. Yang Fig. 1D/G and S2–S4 and Tetzlaff Fig. 5H supply calibrated graphical measurements. The code reads the marks, records uncertainty and retains unscored source labels. The Tetzlaff provider is the Freiburg institutional copy of the published PDF, page 12. [Projection profiles](analysis/review_readouts.py) · [Frozen budgets](config/shortlist-review.json) · [Candidate rankings](analysis/review_budget.py) · [Paired summaries](analysis/review_summary.py) · [Supplementary figure](analysis/review_figure.py)
+
+Obtain the three external chart files with `python run.py fetch shortlist`. [Yang Fig. 1, original high-resolution image](https://ars.els-cdn.com/content/image/1-s2.0-S1535610825003307-gr1_lrg.jpg) · [Yang supplementary PDF](https://ars.els-cdn.com/content/image/1-s2.0-S1535610825003307-mmc1.pdf) · [Tetzlaff published PDF, Freiburg](https://freidok.uni-freiburg.de/files/264096/6WUawADDsSB5WTc5/Characterizing+and+targeting+glioblastoma+neuron-tumor+networks.pdf)
+
+The group-key audit inspects public PMC inventories, native intervention labels, and atlas coverage for the cortical DR/LC pair in a conference abstract. That abstract reports proliferation, with no keyed two-site whole-tumour burden or event table. [Cholinergic study](https://doi.org/10.1016/j.cell.2025.05.031) · [Serotonergic preprint](https://pmc.ncbi.nlm.nih.gov/articles/PMC12715541/) · [Park et al., conference abstract](https://doi.org/10.1093/neuonc/noag189.187) · [Key audit](analysis/site_keys.py)
+
 ## Files, panels and access
 
 The public file manifest contains direct download URLs and checksums for the exact versions used. Large MRI releases and published plots can be placed locally using the descriptions below.

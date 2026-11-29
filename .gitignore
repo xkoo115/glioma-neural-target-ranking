@@ -12,6 +12,7 @@
 !/analysis/*.py
 !/config/public-sources.json
 !/config/site-menus.json
+!/config/shortlist-review.json
 __pycache__/
 work/
 .DS_Store
